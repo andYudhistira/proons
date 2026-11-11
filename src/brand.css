@@ -1,0 +1,65 @@
+/* PROONS Brand Guidelines, pages 2–5. All fonts are served locally. */
+@font-face {
+  font-family: 'Barrio';
+  src: url('/assets/FONT/Barrio-Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Euclid Circular A';
+  src: url('/assets/FONT/Euclid Circular A Light.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Euclid Circular A';
+  src: url('/assets/FONT/Euclid Circular A Regular.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Euclid Circular A';
+  src: url('/assets/FONT/Euclid Circular A Medium.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+:root {
+  --brand-red: #a71e22;
+  --brand-white: #ffffff;
+  --brand-cream: #fff5d5;
+  --brand-black: #000000;
+  --brand-muted: color-mix(in srgb, var(--brand-black) 58%, var(--brand-white));
+  --brand-line: color-mix(in srgb, var(--brand-black) 16%, var(--brand-white));
+  font-family: 'Euclid Circular A', sans-serif;
+  color: var(--brand-black);
+  background: var(--brand-white);
+}
+.site,.detail { background: var(--brand-white); }
+.collection-heading>div,.detail h1,.empty h1 {
+  font-family: 'Barrio', sans-serif;
+  font-weight: 400;
+}
+.collection-heading>div { font-size: 16px; letter-spacing: .5px; line-height: 1; }
+.detail h1 { letter-spacing: 0; line-height: 1.15; }
+nav button { font-weight: 400; }
+.panel-top,.eyebrow { font-weight: 500; }
+.panel-foot { font-family: 'Euclid Circular A', sans-serif; font-style: normal; font-weight: 300; }
+.search input { color: var(--brand-black); }
+.search input::placeholder { color: var(--brand-muted); }
+nav .active,nav button:hover { color: var(--brand-red); }
+.status-dot { background: var(--brand-red); }
+button:focus-visible,input:focus-visible { outline-color: var(--brand-red); }
+.header,.search,.detail dl>div,.panel-foot { border-color: var(--brand-line); }
+.collection-heading>span,.hint,.footer-right span,.eyebrow,.metadata-note,.detail dt,.panel-foot,.soon-copy>p:last-child,.empty p { color: var(--brand-muted); }
+.zoom-controls { background: var(--brand-white); border-color: var(--brand-line); }
+.zoom-controls button:hover:not(:disabled),.close:hover { background: var(--brand-cream); }
+.close { border-color: var(--brand-line); }
+nav.open { background: var(--brand-cream); border-color: var(--brand-line); }
+@media(max-width:650px) {
+  .collection-heading>div { font-size: 14px; }
+  .collection-heading { align-items: center; }
+}
