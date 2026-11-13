@@ -1,0 +1,61 @@
+/* Authoritative hierarchy from PROONS Brand Guidelines, typography page (p. 2).
+   PRIMARY: Barrio Regular. SECONDARY: Euclid Circular A Light.
+   BODY COPY: Euclid Circular A family. Font files are defined in brand.css. */
+:root{
+ --font-heading:'Barrio',sans-serif;
+ --font-secondary:'Euclid Circular A',sans-serif;
+ --font-body:'Euclid Circular A',sans-serif;
+ --weight-heading:400;
+ --weight-secondary:300;
+ font-family:var(--font-body);
+}
+/* Primary display headings. Brand logo artwork remains unchanged. */
+.collection-heading>div,
+.detail h1,
+.empty h1,
+.about-signature h1,
+.about-section-heading h2,
+.media-update-heading h1,
+.media-clients-heading h2,
+.client-panel-content h2,
+.product-page h1,
+.preview-title h2,
+.faq-intro h1{
+ font-family:var(--font-heading);
+ font-weight:var(--weight-heading);
+}
+/* Secondary headings, navigation, section labels, and feature labels. */
+.primary-nav>button:not(.brand),
+.faq-item summary h2,
+.faq-intro p,
+.faq-help p,
+.panel-top,
+.eyebrow,
+.about-eyebrow,
+.about-statement h2,
+.about-story-copy h2,
+.about-feature-grid figcaption,
+.media-eyebrow,
+.media-update-meta,
+.client-caption,
+.client-panel-top,
+.product-edition,
+.product-accordions summary,
+.care-instructions h3,
+.preview-top{
+ font-family:var(--font-secondary);
+ font-weight:var(--weight-secondary);
+}
+/* Editorial/body text and controls use the Euclid family; weights may vary. */
+.about-story-copy p,
+.media-update-copy,
+.product-description,
+.product-price,
+.product-accordion-content,
+.product-measurements,
+.preview-title p,
+.preview-controls,
+.preview-details-link,
+.contact-options{
+ font-family:var(--font-body);
+}

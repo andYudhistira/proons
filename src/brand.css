@@ -45,8 +45,8 @@
 }
 .collection-heading>div { font-size: 16px; letter-spacing: .5px; line-height: 1; }
 .detail h1 { letter-spacing: 0; line-height: 1.15; }
-nav button { font-weight: 400; }
-.panel-top,.eyebrow { font-weight: 500; }
+nav button { font-weight: 300; }
+.panel-top,.eyebrow { font-weight: 300; }
 .panel-foot { font-family: 'Euclid Circular A', sans-serif; font-style: normal; font-weight: 300; }
 .search input { color: var(--brand-black); }
 .search input::placeholder { color: var(--brand-muted); }

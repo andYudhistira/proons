@@ -20,18 +20,80 @@ Restart Vite after adding assets if the external drive's filesystem watcher does
 
 ## Content
 
-Edit `collections` in `src/materials.js`. Three colors each have three poses. `description` and `metadata` belong to the color, so every pose opens the same title and description. Descriptions are currently empty because official product copy has not been supplied. File paths and display names are independent.
+Edit `collections` in `src/materials.js`. Three colors each have three poses. `description` and `metadata` belong to the color, so every pose opens the same title and description. Descriptions, edition, and price now follow the supplied product draft, pages 18–20. File paths and display names are independent.
 
 Images are the nine original PNGs in `public/products/models/`. Original swatches are retained but unused. `._*` files are macOS metadata and are not used. The logo is `public/assets/PROONS-LOGO.png`; its transparent padding is framed in `.brand` CSS without changing the logo's proportions.
 
 ## Gallery
 
-Finite board: 35 repeated photos, freely scattered with varied sizes and spacing. Positions are stable and configured in `src/modelLayout.js`. Nine original pose buttons enter the keyboard tab order; visual repetitions do not. Drag in both directions with momentum; use +/−, mouse wheel, trackpad, or two-finger pinch to zoom. Zoom out uses a cover limit: the board always fills both viewport axes without outer side gutters; some photos remain beyond the viewport and can be reached by dragging. Zoom in fits one model in the viewport. Pan is bounded to the board. Products clears search and resets the view.
+Finite board: 35 repeated photos, freely scattered with varied sizes and spacing. Positions are stable and configured in `src/modelLayout.js`. Nine original pose buttons enter the keyboard tab order; visual repetitions do not. Drag in both directions with momentum; use +/−, mouse wheel, trackpad, or two-finger pinch to zoom. Zoom out uses a cover limit: the board always fills both viewport axes without outer side gutters; some photos remain beyond the viewport and can be reached by dragging. Zoom in fits one model in the viewport. Pan is bounded to the board. The PROONS logo clears search and resets the landing view; Products opens the VOL. I product page.
 
-Search by color or collection name. Detail supports Escape, backdrop, close button, focus trap, and focus restoration without resetting the gallery. Our Story / Media show Coming soon. Reduced motion disables inertia and transitions.
+Search by color or collection name. Clicking a landing model opens a slideshow preview for that color. Only View product details navigates to the full product page; closing the preview and browser Back preserve the landing search and gallery position. Media opens the event journal and clients portfolio; About opens the story page; Contacts opens a panel with the official WhatsApp and email links. Reduced motion disables inertia and transitions.
 
-Components: Header, Gallery, Swatch (model photo), DetailPanel. Animation uses CSS transforms via GSAP without React rendering each frame.
+Components: Header, CollectionToolbar, Gallery, Swatch (model photo), DetailPanel. Animation uses CSS transforms via GSAP without React rendering each frame.
 
 ## Brand styling
 
 `notes/PROONS Brand Guidelines.pdf` (pages 2–5) defines Barrio Regular for primary headings, Euclid Circular A Light for secondary typography, and the Euclid family for body copy. `src/brand.css` loads supplied fonts from the actual `public/assets/FONT/` directory and defines the official red `#a71e22`, white `#ffffff`, cream `#fff5d5`, and black `#000000`. Barrio appears in the Collections and dialog headings; Euclid is used for navigation and UI. Barriecito is supplied but not used because it is not the specified primary font. Logo artwork remains unchanged.
+
+## Landing page draft
+
+The landing page follows page 4 of `notes/DRAFT WEBSITE - PROONS 2026 (1).pdf`: About / Products, centered original PROONS logo, Media / Contacts, and a contact icon at bottom right. `src/landing.css` contains the layout styles. The visible collection search remains in a compact toolbar outside the draggable gallery. On mobile the logo stays centered and navigation collapses into a menu (Escape or a click outside closes it).
+
+Both Contacts and the contact icon open the same panel with WhatsApp `+6285101159427` and email `proonsapron@gmail.com`. Edit these in `src/siteConfig.js`. Instagram `@proons__` is configured there as well and appears in both Contacts and the shared footer. Product pages are now available under `#/products/{color-id}`. The 35 scattered model photos, bounded zoom, and shared details per color remain in place.
+
+## About page
+
+Open `http://127.0.0.1:5173/#/about` or use About in the navigation. Hash navigation supports browser Back/Forward and direct reload on static hosting. The landing gallery stays mounted while hidden so Back preserves its search and pan/zoom. The About page follows pages 6–11 of the client PDF: three-photo intro, PROONS ON., brand statement, Meet PROONS / The Idea, and four feature images. Copy is in `src/aboutContent.js`; styles are in `src/about.css`.
+
+Nine photo slots are ready in `public/about/hero/`, `public/about/story/`, and `public/about/features/`. See `public/about/README.md` for exact names, subjects, and aspect ratios. JPG, JPEG, PNG, WebP, and AVIF are supported; use one file per slot. Vite discovers these files on start/build, so no code changes are needed. Restart the dev server if the external drive does not report new files. Production needs a fresh build after adding photos. While missing or invalid, each slot shows a branded placeholder; no unrelated photo is substituted.
+
+The Contact panel works on About as well. Background scrolling is locked while a panel is open. Reduced motion is respected by the story scroll button.
+
+The About statement uses the supplied `public/assets/SUPERGRAPHIC-PASTA.png`, matching page 7 of the client draft. All nine About photo slots are now supplied in `public/about/`.
+
+### About full-screen sections
+
+About now has four screens, corresponding to draft pages 6 (hero), 7 (statement + pasta), 9 (story), and 11 (features). Each screen fills the viewport below the shared sticky header. Scroll snapping gently aligns sections and is enabled only on About; reduced motion disables snapping. Collection/contact actions remain within the fourth screen; copyright is in the shared footer below the page. On very short landscape screens (height <= 520px), sections may grow to keep text readable. Styles live in the four-screen block of `src/about.css`.
+
+## Media page
+
+Open `http://127.0.0.1:5173/#/media` or choose Media in the navigation. Articles/updates appear first (client draft page 13), followed by Portfolio / Our Clients (pages 15–16). This phase has no email subscription form. Content lives in `src/mediaContent.js`, and photo instructions are in `public/media/README.md`.
+
+`ClientGallery` follows the supplied https://almirakho.com/works reference: three edge-to-edge vertical image columns on desktop, one large column on mobile, overlaid brand names, and independently paced looping movement driven by wheel/vertical drag. It has no automatic horizontal marquee. Once the grid is in view, scrolling inside it moves the covers; scrolling outside it and Back to updates keep the article accessible. One keyboard button per brand is exposed, arrow keys move the wall, and reduced motion disables inertia/parallax. Clicking a brand opens its photo collection in a native modal dialog with Escape/backdrop/close support. Close returns focus to the original brand button. Client details preserve each image's original ratio.
+
+Official cover/photo assets have not yet been supplied. Add event photos under `public/media/events/proons-on-the-table/` and client photos under `public/media/clients/{brand-id}/`. The cover uses `cover.*` or the first numbered image. Numbered portfolio photos are discovered and sorted automatically; there is no fixed photo count. Empty slots use clearly labelled placeholders. Restart dev after adding files if the external drive watcher misses changes, and rebuild before deployment.
+
+## Product pages
+
+Open `http://127.0.0.1:5173/#/products/sage-berry`, `#/products/truffle`, or `#/products/pomegranate`. Products in the navigation opens Sage Berry; color chips switch the product URL, copy, and photo gallery. A model clicked on the landing page previews its color regardless of pose number, with a separate link to the full product page. The PROONS logo returns home. Hash navigation supports Back/Forward and direct refresh.
+
+Pages 18–23 of the client draft supply edition VOL. I, price IDR 450.000, color descriptions, Details, Size Guide, and Aftercare. All three expandable sections are keyboard accessible. The diagram uses the original embedded apron artwork extracted from client draft page 21, stored at `public/products/size-guide/apron-deck.png`; the SVG viewport matches the deck framing, with A/B/C labels layered alongside it. Chest 25, Length 86, and Width 68 are deliberately shown without units, as instructed. No additional sizing, stock, or checkout is inferred. Each product has an Order via WhatsApp link using the approved English message with its selected color.
+
+New product photos belong in `public/products/vol-1/{color-id}/`: use `01.jpg`, `02.jpg`, etc. See `public/products/vol-1/README.md`. Product galleries intentionally use placeholders until those new images are supplied; existing landing model photos remain separate. Color/price/description data is in `src/materials.js`; shared specifications, raw measurements, and care text are in `src/productContent.js`. Chip hex values are editable visual approximations of the color blocks in the deck, not official color specifications. Product layout is in `src/product.css`.
+
+### Landing preview journey
+
+Landing → click model → `ProductPreview` slideshow → View product details → full product page. The preview uses the three model PNGs per color from `public/products/models/`, starting with the clicked landing pose. It deliberately does not use the new product photographs; those remain on the full product page in `public/products/vol-1/`. Arrow buttons, Left/Right keys, thumbnails, and horizontal swipe change photos; there is no autoplay. Desktop shows a right-side modal panel, mobile a full-screen panel. Close / Escape / backdrop restore the clicked model focus without resetting gallery transforms, zoom, or search. The background gallery is disabled while previewing. Going to product details closes the preview without a close-focus action overriding the product heading focus. Styles: `src/productPreview.css`.
+
+### Typography hierarchy verification
+
+The actual visual typography page (page 2) of `notes/PROONS Brand Guidelines.pdf` specifies primary Barrio Regular (400), secondary Euclid Circular A Light (300), and body copy in the Euclid Circular A family. `src/typography.css`, imported after page styles, provides the central hierarchy: display/page headings (including product and preview names) use Barrio; secondary section headings, navigation, feature labels, and overlaid client labels use Euclid Light; body and controls use the Euclid family. The existing logo image is preserved unchanged. All font files are local in `public/assets/FONT/`.
+
+## FAQ page
+
+Open `http://127.0.0.1:5173/#/faq`, use FAQ in the shared footer on desktop or mobile. The logo remains centered. The five questions/answers in `src/faqContent.js` follow client draft page 25: customization (minimum 6 pcs), logos, B2B/team orders, approximately 3 weeks after payment/design confirmation, and shipping across Indonesia. No additional policy is inferred.
+
+The first answer starts open; each native details/summary accordion can be opened independently by mouse, touch, Enter, or Space. Contact us opens the existing official WhatsApp/email/Instagram panel and restores focus when closed. `src/faq.css` controls the responsive layout. Primary FAQ heading uses Barrio Regular, question/subhead text uses Euclid Circular A Light, and answer copy uses Euclid Circular A Regular.
+
+## Shared footer
+
+`src/components/SiteFooter.jsx` is rendered once after each page, styled by `src/footer.css`. It follows the footer content in draft pages 26–27 with the supplied logo/doodle, brand cream background, Explore navigation, Information links, official WhatsApp/email, and Instagram `@proons__`. Instagram appears in both the shared footer and the Contact us modal. FAQ is accessible only from this footer; it is absent from the header/mobile menu. The Customer care label has been removed from the FAQ and footer.
+
+Shipping Policy, Terms & Conditions, and Proons Partner Benefits open labelled Coming soon panels until approved content is supplied. No policy text has been invented. The shared footer and page are inert while a modal is open; closing restores the triggering footer link focus. The original tiny copyright footers were consolidated into this component.
+
+The landing page still occupies one initial viewport; the footer follows it below the fold. More ↓ in the gallery controls scrolls to the footer without using the gallery's zoom gesture. Footer navigation, logo, and Back to top keep all pages reachable. About retains its four full-screen sections, followed by the shared footer.
+
+### WhatsApp orders
+
+`productOrderUrl` in `src/siteConfig.js` creates the product-specific order link to the official WhatsApp number. The approved message is “Hi PROONS! I’d love to get the {color} apron. Is it available?” and is URL-encoded. The selected color updates the link along with the product page. Opening the link prepares a draft in WhatsApp; the website does not send a message automatically.
