@@ -10,7 +10,7 @@ export default function SiteFooter({ onHome, onAbout, onProducts, onMedia, onFaq
         <p>Chef-inspired workwear for all.</p>
         <img className="footer-doodle" src="/assets/SUPERGRAPHIC-BALLOON-WHISK.png" alt="" aria-hidden="true"/>
       </div>
-      <nav className="footer-group" aria-label="Explore PROONS"><h2>Explore</h2><a href="#/about" onClick={e=>routeLink(e,onAbout)}>About</a><a href="#/products/sage-berry" onClick={e=>routeLink(e,onProducts)}>Products</a><a href="#/media" onClick={e=>routeLink(e,onMedia)}>Media</a></nav>
+      <nav className="footer-group" aria-label="Explore PROONS"><h2>Explore</h2><a href="#/about" onClick={e=>routeLink(e,onAbout)}>About</a><a href="#/products" onClick={e=>routeLink(e,onProducts)}>Products</a><a href="#/media" onClick={e=>routeLink(e,onMedia)}>Media</a></nav>
       <nav className="footer-group" aria-label="Information"><h2>Information</h2><button onClick={e=>onContact(e.currentTarget)}>Contact Us</button>{['Shipping Policy','Terms & Conditions','Proons Partner Benefits'].map(label=><button key={label} onClick={e=>onSoon(label,e.currentTarget)}>{label}</button>)}<a href="#/faq" onClick={e=>routeLink(e,onFaq)}>FAQ</a></nav>
       <div className="footer-group footer-channels"><h2>Get in touch</h2><a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">{contact.whatsapp} <span aria-hidden="true">↗</span></a><a href={contact.emailUrl}>{contact.email}</a><div className="footer-social"><h2>Follow along</h2><a href={contact.instagramUrl} target="_blank" rel="noopener noreferrer">Instagram · {instagramHandle} <span aria-hidden="true">↗</span></a></div></div>
     </div>

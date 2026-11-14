@@ -14,10 +14,10 @@ export default function Header({ onProducts, onHome, onAbout, onMedia, onContact
   const select = action => { setMenu(false); action(); };
   return <header ref={header} className="header landing-header">
     <button ref={toggle} className="menu-toggle" aria-expanded={menu} aria-controls="navigation" onClick={() => setMenu(!menu)}>{menu ? 'Close −' : 'Menu +'}</button>
-    <nav id="navigation" className={`primary-nav${menu ? ' open' : ''}`} aria-label="Navigasi utama">
+    <nav id="navigation" className={`primary-nav${menu ? ' open' : ''}`} aria-label="Main navigation">
       <button className="nav-about" aria-current={page === 'about' ? 'page' : undefined} onClick={() => select(onAbout)}>About</button>
       <button className="nav-products" aria-current={page === 'products' ? 'page' : undefined} onClick={() => select(onProducts)}>Products</button>
-      <button className="brand" onClick={() => select(onHome)} aria-label="PROONS — kembali ke galeri"><img src={logo} alt="PROONS" draggable="false"/></button>
+      <button className="brand" onClick={() => select(onHome)} aria-label="PROONS — back to collections"><img src={logo} alt="PROONS" draggable="false"/></button>
       <button className="nav-media" aria-current={page === 'media' ? 'page' : undefined} onClick={() => select(onMedia)}>Media</button>
       <button className="nav-contacts" onClick={e => {const target=menu?toggle.current:e.currentTarget;select(()=>onContact(target));}}>Contacts</button>
     </nav>

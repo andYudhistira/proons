@@ -10,7 +10,7 @@ export default function ClientPanel({ client, onClose }) {
     <div className="client-panel-content">
       <div className="client-panel-top"><span>PORTFOLIO / OUR CLIENTS</span><button className="close" aria-label="Close client portfolio" onClick={close}>×</button></div>
       <h2 id="client-title">{client.name}</h2>
-      <div className="client-photo-grid">{clientPhotos(client).map(photo=><MediaPhoto key={photo.slot} photo={photo}/>)}</div>
+      <div className="client-photo-grid">{clientPhotos(client).map((photo,index)=><MediaPhoto key={photo.slot} photo={photo} loading={index<2?'eager':'lazy'}/>)}</div>
     </div>
   </dialog>;
 }

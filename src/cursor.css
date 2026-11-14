@@ -1,0 +1,10 @@
+/* The supplied 32px arrow starts at (5, 0); align clicks with its tip. */
+@media(hover:hover) and (pointer:fine){
+ html,body{cursor:url('/assets/cursor/cursor.png') 5 0,auto}
+ button,a,summary,[role="button"],.custom-choice{cursor:url('/assets/cursor/cursor.png') 5 0,pointer}
+ /* Preserve useful interaction cues on draggable canvases and text inputs. */
+ .gallery,.gallery .model-photo,.client-viewport,.client-card{cursor:grab}
+ .gallery.dragging,.gallery.dragging .model-photo,.client-viewport.dragging,.client-viewport.dragging .client-card{cursor:grabbing}
+ input,textarea,[contenteditable="true"]{cursor:text}
+ button:disabled{cursor:default}
+}

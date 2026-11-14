@@ -19,6 +19,8 @@
 .media-clients-heading h2,
 .client-panel-content h2,
 .product-page h1,
+.products-index h1,
+.custom-intro h1,
 .preview-title h2,
 .faq-intro h1{
  font-family:var(--font-heading);
@@ -40,6 +42,13 @@
 .client-caption,
 .client-panel-top,
 .product-edition,
+.products-kicker,
+.product-entry-label h2,
+.volume-product-title h2,
+.custom-panel h2,
+.custom-question legend,
+.custom-field>label,
+.custom-review-heading h3,
 .product-accordions summary,
 .care-instructions h3,
 .preview-top{

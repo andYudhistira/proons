@@ -66,7 +66,7 @@ Official cover/photo assets have not yet been supplied. Add event photos under `
 
 ## Product pages
 
-Open `http://127.0.0.1:5173/#/products/sage-berry`, `#/products/truffle`, or `#/products/pomegranate`. Products in the navigation opens Sage Berry; color chips switch the product URL, copy, and photo gallery. A model clicked on the landing page previews its color regardless of pose number, with a separate link to the full product page. The PROONS logo returns home. Hash navigation supports Back/Forward and direct refresh.
+Products in the navigation opens `http://127.0.0.1:5173/#/products`, the entry page for Vol. 1, Vol. 2 (Coming soon), and Custom Made. `#/products/vol-1` lists the three colors and links to the existing detail pages: `#/products/sage-berry`, `#/products/truffle`, and `#/products/pomegranate`. Color chips switch the detail URL, copy, and photo gallery. A model clicked on the landing page previews its color regardless of pose number, with a separate link to the full product page. The PROONS logo returns home. Hash navigation supports Back/Forward and direct refresh.
 
 Pages 18–23 of the client draft supply edition VOL. I, price IDR 450.000, color descriptions, Details, Size Guide, and Aftercare. All three expandable sections are keyboard accessible. The diagram uses the original embedded apron artwork extracted from client draft page 21, stored at `public/products/size-guide/apron-deck.png`; the SVG viewport matches the deck framing, with A/B/C labels layered alongside it. Chest 25, Length 86, and Width 68 are deliberately shown without units, as instructed. No additional sizing, stock, or checkout is inferred. Each product has an Order via WhatsApp link using the approved English message with its selected color.
 
@@ -97,3 +97,25 @@ The landing page still occupies one initial viewport; the footer follows it belo
 ### WhatsApp orders
 
 `productOrderUrl` in `src/siteConfig.js` creates the product-specific order link to the official WhatsApp number. The approved message is “Hi PROONS! I’d love to get the {color} apron. Is it available?” and is URL-encoded. The selected color updates the link along with the product page. Opening the link prepares a draft in WhatsApp; the website does not send a message automatically.
+
+### Typography and motion
+
+The brand typography page specifies Barrio Regular (400) for primary headings, Euclid Circular A Light (300) for secondary headings, and the Euclid Circular A family for body copy. `src/typography.css` applies this hierarchy across pages, previews, dialogs, FAQ, and the footer; the original logo remains artwork. The regular, light, and primary fonts are preloaded locally.
+
+`src/motion.css` defines navigation crossfades, photo changes, hover/press feedback, accordion indicators, and panel backdrops. Navigation uses View Transitions where supported with an opacity fallback. `SmoothDetails` animates native details heights in either direction, including rapid clicks; `useModalMotion` animates panel entry/exit before restoring focus. Media wheel/arrow input accumulates into an eased GSAP target, while direct dragging keeps inertia. Landing zoom buttons and wheel also ease within the existing finite bounds. Programmatic scrolling is smooth; normal page scrolling remains native. Reduced motion removes these transitions and wheel interpolation.
+
+The supplied `public/assets/cursor/cursor.png` is enabled on desktop by `src/cursor.css`, with hotspot (5, 0) at the arrow tip. Gallery drag and text-entry cursors remain native; touch devices keep their normal behavior.
+
+### Products entry and Custom Made
+
+Design direction: keep the interface minimal. Avoid redundant labels, promotional copy, or repeated calls to action when a card or heading already makes the action clear.
+
+`ProductsIndex` renders the Products entry and Vol. 1 collection listing. Vol. 2 remains a non-interactive Coming soon card. The header, footer, and About collection links open the Products entry; landing previews continue directly to the matching product detail. Breadcrumbs connect the entry, collection, and detail pages.
+
+`#/products/custom-made` opens the English consultation form: apron/fabric preferences, colors/finishes, quantity/timing, contact information, and an editable review. Colors and finishes support multiple choices; Help me choose and No branding are exclusive alternatives. Options are general preferences for consultation, not confirmed stock. The 6-piece minimum comes from the existing client FAQ. Required choices, conditional other-fabric/palette details, whole-number quantity, name, WhatsApp, delivery city, and an optional email are validated before review.
+
+`src/customOrder.js` holds the options, validation, summary, and encoded WhatsApp draft. The final link prepares all answers and contact details for the official PROONS number; the visitor sends it in WhatsApp. No message is sent automatically. Form state stays in memory during internal navigation and clears on refresh; it is not written to browser storage or a backend. Presentation lives in `src/productsIndex.css` and `src/customMade.css`.
+
+### Swirl loading screen
+
+`src/components/LoadingScreen.jsx` reveals the original `SUPERGRAPHIC-SWIRL-2.png` with an animated SVG pen-path mask on a cream background. The drawing takes about 2.15 seconds, then fades out when the local fonts and first viewport images are ready. It appears on initial load/refresh, including direct page URLs; in-app navigation retains its existing transitions. The background is inert and scrolling is locked until the overlay exits. Asset errors are tolerated, and a six-second readiness deadline prevents a stalled image from blocking the site. Reduced motion shows the completed artwork without a drawing delay or fade. The original PNG is preloaded; `src/loading.css` sets the overlay and responsive graphic size.

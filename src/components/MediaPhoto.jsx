@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
 import { mediaPhotoUrls } from '../mediaAssets';
-export default function MediaPhoto({ photo, className = '' }) {
+export default function MediaPhoto({ photo, className = '', loading = 'eager' }) {
   const src=mediaPhotoUrls[photo.slot] || mediaPhotoUrls[photo.fallbackSlot];
   const [failed,setFailed]=useState(null);
   const available=src && failed!==src;
   return <div className={`media-photo ${available?'has-photo':'is-placeholder'} ${className}`}>
-    {available ? <img src={src} alt={photo.alt} onError={()=>setFailed(src)}/> :
+    {available ? <img src={src} alt={photo.alt} loading={loading} decoding="async" onError={()=>setFailed(src)}/> :
       <div className="media-placeholder" role="img" aria-label={`Photo placeholder: ${photo.alt}`}>
         <span aria-hidden="true">↗</span><span>{photo.label}</span><small>PHOTO COMING SOON</small>
       </div>}
