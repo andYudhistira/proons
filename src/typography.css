@@ -28,6 +28,7 @@
 }
 /* Secondary headings, navigation, section labels, and feature labels. */
 .primary-nav>button:not(.brand),
+.primary-nav .nav-contacts,
 .faq-item summary h2,
 .faq-intro p,
 .faq-help p,

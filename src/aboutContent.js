@@ -1,6 +1,6 @@
 // Copy and photo slots follow the client draft, pages 6–11.
 export const aboutContent = {
-  statement: 'Not every apron belongs in a kitchen.',
+  statement: 'Chef inspired workwear for all',
   introduction: [
     'Crafted for the people who are always in motion.',
     'Inspired by the pace, mess, and movement of the kitchen.',

@@ -4,6 +4,8 @@ JPG, JPEG, PNG, WebP, dan AVIF didukung. Pakai satu ekstensi untuk setiap nama. 
 
 ## Artikel event (draft halaman 13)
 
+Event terdaftar: `proons-on-the-table` dan `proons-at-aira`. Untuk menambahkan event berikutnya, buat entry baru di array `mediaUpdates` pada `src/mediaContent.js` dengan `id` unik, judul, metadata/deskripsi yang sudah disetujui, dan tiga slot cover. Buat folder dengan `id` yang sama di `events/`. Tahun, kategori, dan deskripsi yang kosong tidak ditampilkan.
+
 Folder: `events/proons-on-the-table/`
 
 - `poster.jpg` — poster event / foto portrait kiri, disarankan 3:4.
@@ -12,6 +14,14 @@ Folder: `events/proons-on-the-table/`
 
 Nama boleh memakai ekstensi lain yang didukung. Artikel dan metadata di `src/mediaContent.js`. Tidak ada form langganan email pada fase ini.
 
+Untuk PROONS AT AIRA, gunakan susunan nama yang sama di `events/proons-at-aira/`. Lihat README pada folder event tersebut.
+
+### Foto tambahan per event
+
+Tiga foto di atas tetap menjadi satu cover di slide pertama. Tambahkan foto lain ke `events/proons-on-the-table/gallery/` dengan nama `01.jpg`, `02.jpg`, `03.jpg`, dst. Foto otomatis diurutkan berdasarkan angka dan tampil sebagai slide berikutnya. Untuk event baru, gunakan `events/{event-id}/gallery/` sesuai `id` di `src/mediaContent.js`.
+
+Galeri bisa digeser horizontal dengan touch/trackpad, tombol panah, atau tombol keyboard Left/Right saat galeri fokus. Tidak ada autoplay atau pengulangan tanpa batas. Foto portrait dan landscape mempertahankan proporsinya. Tombol navigasi hanya muncul jika ada foto tambahan. Deskripsi tetap di bawah galeri dan tombol Portfolio berada setelah deskripsi.
+
 ## Portfolio / Our Clients (draft halaman 15–16)
 
 Folder per brand:
@@ -19,6 +29,7 @@ Folder per brand:
 - `clients/houm/`
 - `clients/brookland-coffee/`
 - `clients/supagetti/`
+- `clients/koufuku/`
 
 Di setiap folder:
 

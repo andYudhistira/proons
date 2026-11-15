@@ -22,10 +22,6 @@ export default function ProductsIndex({ volume = false }) {
         <div className="product-entry-art entry-models" aria-hidden="true">{productColorOrder.map((id, index) => <img key={id} src={materials.find(item => item.collectionId === id && item.pose === index + 1).image} alt=""/>)}</div>
         <div className="product-entry-label"><h2>Vol. 1</h2><span aria-hidden="true">↗</span></div><p>Our first collection, in three signature colors.</p>
       </a>
-      <article className="product-entry entry-upcoming" aria-labelledby="vol-two-title">
-        <div className="product-entry-art entry-next"><img src="/assets/SUPERGRAPHIC-SWIRL-1.png" alt="" aria-hidden="true"/><span>Something’s<br/>cooking.</span></div>
-        <div className="product-entry-label"><h2 id="vol-two-title">Vol. 2</h2><span className="coming-soon-badge">Coming soon</span></div><p>A new chapter is on its way. Stay curious.</p>
-      </article>
       <a href="#/products/custom-made" className="product-entry">
         <div className="product-entry-art entry-custom"><img src="/about/features/portability.jpg" alt="A close-up of apron straps being tied"/><span>Made<br/>for you.</span></div>
         <div className="product-entry-label"><h2>Custom Made</h2><span aria-hidden="true">↗</span></div><p>Your team, your colors, your kind of work.</p>

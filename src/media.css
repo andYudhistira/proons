@@ -4,12 +4,12 @@
 .media-page{width:100%;overflow:clip}
 .media-page h1,.media-page h2,.media-page p{margin:0}
 .media-eyebrow{font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:var(--brand-muted)}
-.media-update{padding:64px 6% 50px;min-height:var(--about-screen-height);display:flex;flex-direction:column;justify-content:center}
+.media-update{padding:64px 6% 50px;min-height:var(--about-screen-height);display:block}
 .media-update-heading{text-align:center;margin-bottom:38px}
 .media-update-heading h1{font:400 clamp(28px,3vw,44px)/1.15 'Barrio',sans-serif;color:var(--brand-red);margin:16px 0 12px;outline:none}
 .media-update-meta{font-size:11px;font-weight:300;letter-spacing:1px;text-transform:uppercase;line-height:1.6}
 .media-update-meta span{display:block}
-.media-event-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,2.2fr) minmax(0,.65fr);gap:22px;align-items:start}
+.media-event-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,2.2fr) minmax(0,.65fr);grid-template-rows:minmax(0,1fr);gap:22px;align-items:start}
 .media-photo{position:relative;overflow:hidden;background:var(--brand-cream)}
 .media-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .media-placeholder{height:100%;width:100%;min-height:140px;padding:22px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:var(--brand-red)}
@@ -17,15 +17,28 @@
 .media-placeholder>span:first-child{font-size:clamp(30px,4vw,60px);font-weight:300;line-height:1;margin-bottom:20px}
 .media-placeholder>span:nth-child(2){font:400 clamp(20px,2.3vw,32px)/1.2 'Barrio',sans-serif;overflow-wrap:anywhere;max-width:100%}
 .media-placeholder small{font-size:7px;letter-spacing:1.3px;margin-top:15px;line-height:1.8}
-.event-poster{grid-column:1;grid-row:1/3;aspect-ratio:3/4}
-.event-venue{grid-column:2;grid-row:1;aspect-ratio:16/9;background:#f7f7f7}
-.event-kitchen{grid-column:3;grid-row:1;align-self:stretch}
+.event-poster{grid-column:1;grid-row:1;aspect-ratio:3/4;max-height:100%;min-height:0}
+.event-venue{grid-column:2;grid-row:1;aspect-ratio:16/9;background:#f7f7f7;max-height:100%;min-height:0}
+.event-kitchen{grid-column:3;grid-row:1;align-self:stretch;min-height:0}
 .event-kitchen .media-placeholder{padding:16px}
 .event-kitchen .media-placeholder>span:nth-child(2){font-size:clamp(16px,1.8vw,26px)}
-.media-update-copy{grid-column:2/4;grid-row:2;max-width:900px;font-size:clamp(14px,1.25vw,18px);font-weight:300;line-height:1.6}
+.media-update-description{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,2.2fr) minmax(0,.65fr);gap:22px;max-width:1900px;margin:24px auto 0}
+.media-update-copy{grid-column:2/4;min-width:0;max-width:900px;font-size:clamp(14px,1.25vw,18px);font-weight:300;line-height:1.6;overflow-wrap:anywhere}
 .media-update-copy p+p{margin-top:6px}
-.media-next{display:flex;gap:25px;align-items:center;align-self:center;font-size:11px;margin-top:40px;padding:10px 0;border-bottom:1px solid var(--brand-line)}
+.media-next{position:static;display:flex;gap:25px;align-items:center;width:max-content;max-width:100%;font-size:11px;line-height:1.5;margin:40px auto 0;padding:10px 0;border-bottom:1px solid var(--brand-line)}
 .media-next:hover{color:var(--brand-red)}
+.event-gallery{width:100%;max-width:1900px;margin-inline:auto}
+.event-gallery-track{position:relative;display:flex;aspect-ratio:3.1;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;direction:ltr}
+.event-gallery-track::-webkit-scrollbar{display:none}
+.event-gallery-track:focus-visible{outline:2px solid var(--brand-red);outline-offset:5px}
+.event-gallery-slide{flex:0 0 100%;width:100%;height:100%;min-width:0;min-height:0;overflow:hidden;scroll-snap-align:start}
+.event-gallery-photo{width:100%;height:100%;background:transparent}
+.event-gallery-photo img{object-fit:contain}
+.event-gallery-controls{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding-top:12px}
+.event-gallery-controls>span{font-family:var(--font-body);font-size:10px;font-weight:400;letter-spacing:1px;font-variant-numeric:tabular-nums;margin-right:12px}
+.event-gallery-controls button{display:grid;place-items:center;width:36px;height:36px;padding:0;font-family:var(--font-body);font-size:20px;font-weight:400}
+.event-gallery-controls button:hover:not(:disabled){color:var(--brand-red)}
+.event-gallery-controls button:disabled{opacity:.25}
 .media-clients{border-top:1px solid var(--brand-line);padding:70px 0 45px;min-height:var(--about-screen-height);display:flex;flex-direction:column;justify-content:center;outline:none;scroll-margin-top:125px}
 .media-clients-heading{text-align:center;margin-bottom:40px}
 .media-clients-heading h2{font:400 clamp(32px,3vw,44px)/1.2 'Barrio',sans-serif;color:var(--brand-red);margin-top:12px}
@@ -63,19 +76,21 @@
 .client-photo-grid .media-photo.has-photo{background:transparent}
 .client-photo-grid .media-photo img{height:auto;object-fit:contain}
 @media(min-width:1800px){.media-event-layout{max-width:1900px;width:100%;align-self:center}}
-@media(max-width:850px){.media-event-layout{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,.8fr);gap:16px}.media-placeholder{padding:15px}.media-placeholder>span:nth-child(2){font-size:22px}.media-update-copy{font-size:14px}}
+@media(max-width:850px){.media-event-layout,.media-update-description{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,.8fr);gap:16px}.media-placeholder{padding:15px}.media-placeholder>span:nth-child(2){font-size:22px}.media-update-copy{font-size:14px}}
 @media(max-width:650px){
  .media-update{padding:35px 6% 30px;min-height:0}
  .media-update-heading{margin-bottom:28px}
  .media-update-heading h1{font-size:29px;max-width:300px;margin-left:auto;margin-right:auto}
  .media-eyebrow{font-size:8px}
  .media-update-meta{font-size:9px}
- .media-event-layout{grid-template-columns:1fr 1fr;gap:12px}
- .event-poster{grid-column:1;grid-row:1;aspect-ratio:3/4}
- .event-venue{grid-column:1/3;grid-row:2}
- .event-kitchen{grid-column:2;grid-row:1}
+ .event-gallery-track{aspect-ratio:4/5}
+ .media-event-layout{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1.15fr) minmax(0,1fr);gap:12px}
+ .event-poster{grid-column:1;grid-row:1;aspect-ratio:auto;height:100%}
+ .event-venue{grid-column:1/3;grid-row:2;aspect-ratio:auto;height:100%}
+ .event-kitchen{grid-column:2;grid-row:1;height:100%}
  .event-kitchen .media-placeholder>span:nth-child(2){font-size:20px}
- .media-update-copy{grid-column:1/3;grid-row:3;font-size:14px;line-height:1.6;margin-top:6px}
+ .media-update-description{display:block;margin-top:24px}
+ .media-update-copy{font-size:14px;line-height:1.6}
  .media-update-copy p+p{margin-top:8px}
  .media-next{margin-top:26px;font-size:10px}
  .media-clients{padding:45px 0 30px;min-height:0;scroll-margin-top:100px}

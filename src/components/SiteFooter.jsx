@@ -1,12 +1,11 @@
 import React from 'react';
-import { logo } from '../materials';
 import { contact, instagramHandle } from '../siteConfig';
 export default function SiteFooter({ onHome, onAbout, onProducts, onMedia, onFaq, onContact, onSoon }) {
   const routeLink=(event,action)=>{event.preventDefault();action();};
   return <footer id="site-footer" className="site-footer" aria-label="PROONS footer">
     <div className="site-footer-main">
       <div className="site-footer-brand">
-        <button className="footer-logo" onClick={onHome} aria-label="PROONS — back to home"><img src={logo} alt="PROONS" draggable="false"/></button>
+        <button className="footer-logo" onClick={onHome} aria-label="PROONS — back to home"><img src="/assets/PROONS-LOGO-(WHITE).png" alt="PROONS" draggable="false"/></button>
         <p>Chef-inspired workwear for all.</p>
         <img className="footer-doodle" src="/assets/SUPERGRAPHIC-BALLOON-WHISK.png" alt="" aria-hidden="true"/>
       </div>

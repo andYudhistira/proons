@@ -1,7 +1,9 @@
-/* The supplied 32px arrow starts at (5, 0); align clicks with its tip. */
+/* Render the original arrow at 20px; align clicks with its scaled tip. */
 @media(hover:hover) and (pointer:fine){
- html,body{cursor:url('/assets/cursor/cursor.png') 5 0,auto}
- button,a,summary,[role="button"],.custom-choice{cursor:url('/assets/cursor/cursor.png') 5 0,pointer}
+ html,body{cursor:url('/assets/cursor/cursor-small.svg') 3 0,auto}
+ button,a,summary,[role="button"],.custom-choice{cursor:url('/assets/cursor/cursor-small.svg') 3 0,pointer}
+ .site-footer{cursor:url('/assets/cursor/cursor-small-white.svg') 3 0,auto}
+ .site-footer :is(a,button){cursor:url('/assets/cursor/cursor-small-white.svg') 3 0,pointer}
  /* Preserve useful interaction cues on draggable canvases and text inputs. */
  .gallery,.gallery .model-photo,.client-viewport,.client-card{cursor:grab}
  .gallery.dragging,.gallery.dragging .model-photo,.client-viewport.dragging,.client-viewport.dragging .client-card{cursor:grabbing}

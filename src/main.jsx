@@ -4,7 +4,6 @@ import { flushSync } from 'react-dom';
 import Header from './components/Header';
 import LoadingScreen from './components/LoadingScreen';
 import SiteFooter from './components/SiteFooter';
-import CollectionToolbar from './components/CollectionToolbar';
 import AboutPage from './components/AboutPage';
 import MediaPage from './components/MediaPage';
 import ProductPage from './components/ProductPage';
@@ -141,9 +140,8 @@ function App() {
 
   return <>
     <div className={`site${page !== 'home' ? ` ${page}-site` : ''}`} inert={modal || loading ? true : undefined} aria-busy={loading || undefined}>
-      <Header page={page} onAbout={openAbout} onProducts={openProducts} onHome={resetGallery} onMedia={openMedia} onContact={openContact}/>
+      <Header page={page} query={query} onQueryChange={setQuery} onAbout={openAbout} onProducts={openProducts} onHome={resetGallery} onMedia={openMedia} onContact={openContact}/>
       <div className="landing-content" hidden={page !== 'home'}>
-        <CollectionToolbar query={query} setQuery={setQuery} count={new Set(items.map(m => m.collectionId)).size}/>
         <Gallery items={items} reset={reset} disabled={modal || loading || page !== 'home'} onOpen={(material,target)=>{origin.current=target;setPreviewProduct({product:collections.find(product=>product.id===material.collectionId),initialPhoto:material.pose-1});}}/>
         <div className="landing-controls" role="group" aria-label="Gallery controls">
           <div className="hint"><span className="drag-icon">✥</span><span>Drag to explore <b>·</b> Scroll to zoom <b>·</b> Click to view</span></div>
@@ -153,7 +151,7 @@ function App() {
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H5l-4 3 1.5-6A8 8 0 1 1 20 11.5Z"/><path d="M7 10h8M7 14h5"/></svg>
           </button>
         </div>
-        <div className="sr-only" role="status">{new Set(items.map(m => m.collectionId)).size} warna ditemukan</div>
+        <div className="sr-only" role="status">{new Set(items.map(m => m.collectionId)).size} colors found</div>
       </div>
       {page === 'faq' && <FaqPage onContact={openContact}/>}
       {page === 'about' && <AboutPage onProducts={openProducts} onContact={openContact}/>}
