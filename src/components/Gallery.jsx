@@ -31,7 +31,7 @@ export default function Gallery({ items, disabled, onOpen, reset }) {
    const state={scale};
    zoomTween=gsap.to(state,{scale:zoomTarget,duration:.38,ease:'power3.out',onUpdate:()=>zoom(state.scale,px,py)});
   };
-  const size=()=>{if(!el.clientWidth||!el.clientHeight)return;stopZoom();width=el.clientWidth;height=el.clientHeight;min=Math.max(width/BOARD_W,height/BOARD_H);max=Math.max(min,Math.min(width/250,height/325));if(!initialized){scale=Math.min(max,Math.max(min,Math.min(width/BOARD_W,height/BOARD_H)*.96*(width<650?3.4:1.85)));gsap.set(board,{x:0,y:0,scale});initialized=true;}else zoom(scale);zoomTarget=scale;drag?.applyBounds(bounds());updateControls();};
+  const size=()=>{if(!el.clientWidth||!el.clientHeight)return;stopZoom();width=el.clientWidth;height=el.clientHeight;min=Math.max(width/BOARD_W,height/BOARD_H);max=Math.max(min,Math.min(width/250,height/325));if(!initialized){scale=Math.min(max,Math.max(min,Math.min(width/BOARD_W,height/BOARD_H)*.96*(width<650?3.4:1.85)));gsap.set(board,{x:0,y:bounds().maxY,scale});initialized=true;}else zoom(scale);zoomTarget=scale;drag?.applyBounds(bounds());updateControls();};
   size();
   drag=Draggable.create(board,{trigger:el,type:'x,y',bounds:bounds(),inertia:!reduced,minimumMovement:7,dragClickables:true,cursor:'grab',activeCursor:'grabbing',onPress(){stopZoom();blocked.current=false;},onDragStart(){blocked.current=true;el.classList.add('dragging');},onRelease(){el.classList.remove('dragging');}})[0];
   const wheel=e=>{e.preventDefault();if(!locked.current){const r=el.getBoundingClientRect();requestZoom(zoomTarget*Math.exp(-e.deltaY*.002),e.clientX-r.left,e.clientY-r.top);}};

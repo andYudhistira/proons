@@ -1,6 +1,6 @@
 // Client draft pages 21–22. Do not infer a unit or additional specifications.
 export const productDetails = [
-  'Production in Indonesia',
+  'Made in Indonesia',
   'Cotton/Polyester Strap',
   'Canvas/Polyester Fabric',
   'Hard wearing with pocket and adjustable neck strap',

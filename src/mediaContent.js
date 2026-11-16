@@ -18,8 +18,8 @@ export const mediaUpdates = [
   },
   {
     id: 'proons-at-aira',
-    title: 'PROONS AT AIRA',
-    category: 'Proons visit',
+    title: 'PROONS on AIRA',
+    category: 'At Aira',
     year: '2026',
     paragraphs: [
       'At Aira, climbing holds take shape through the molding process. The maker wears a PROONS apron along the way, bringing our workwear into a different kind of workspace.',

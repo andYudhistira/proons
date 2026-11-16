@@ -11,3 +11,8 @@ export function productPhotos(product) {
   if(!slots.length)slots.push(...['01','02','03'].map(number=>`${prefix}${number}`));
   return slots.map((slot,index)=>({slot,src:urls[slot],alt:`${product.label} — product photo ${index+1}`}));
 }
+
+export function productCover(product) {
+  const slot = `${product.id}/cover`;
+  return urls[slot] ? {slot,src:urls[slot],alt:`${product.label} — collection cover`} : productPhotos(product)[0];
+}

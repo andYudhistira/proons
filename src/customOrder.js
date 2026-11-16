@@ -2,10 +2,15 @@ import { contact } from './siteConfig.js';
 
 export const minimumCustomQuantity = 6; // Existing client FAQ.
 export const customSteps = ['Your apron', 'Colors & details', 'Quantity & timing', 'Your details', 'Review'];
+// Numbered color swatches follow the original image file order.
+export const customColorSwatches = Array.from({ length: 24 }, (_, index) => {
+  const number = String(index + 1).padStart(2, '0');
+  return { id: `swatch-${number}`, label: `#${index + 1}`, image: `/products/swatch-${number}.png` };
+});
 export const customOptions = {
   style: ['Full apron', 'Waist apron', 'A different design', 'Help me choose'],
-  fabric: ['Canvas', 'Polyester blend', 'Another fabric', 'Help me choose'],
-  colors: ['Truffle', 'Sage Berry', 'Pomegranate', 'A custom palette', 'Help me choose'],
+  fabric: ['Fabric Combination', 'Polyester blend', 'Another fabric', 'Help me choose'],
+  colors: ['Truffle', 'Sage Berry', 'Pomegranate', ...customColorSwatches.map(swatch => swatch.label), 'A custom palette', 'Help me choose'],
   branding: ['Embroidery', 'Screen printing', 'Enamel detail', 'No branding', 'Help me choose'],
 };
 export const createCustomDraft = () => ({
@@ -26,7 +31,7 @@ export function validateCustomStep(step, draft) {
     if (draft.fabric === 'Another fabric' && !draft.otherFabric.trim()) errors.otherFabric = 'Tell us which fabric you have in mind.';
   }
   if (step === 1) {
-    if (!draft.colors.length) errors.colors = 'Please choose at least one color preference.';
+    if (!draft.colors.length || draft.colors.some(color => !customOptions.colors.includes(color))) errors.colors = 'Please choose at least one color preference.';
     if (draft.colors.includes('A custom palette') && !draft.palette.trim()) errors.palette = 'Describe your preferred colors.';
     if (!draft.branding.length) errors.branding = 'Please choose a branding preference.';
   }

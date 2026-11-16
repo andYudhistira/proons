@@ -1,13 +1,21 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 
-import { logo } from '../materials';
-import { loadingSwirls } from '../loadingSwirls';
+import { loadingSwirls, loadingViewBox } from '../loadingSwirls';
+import { smoothLoadingStroke } from '../loadingStroke';
 
 export default function LoadingScreen({ onComplete }) {
-  const overlay = useRef(null), pens = useRef([]), finishes = useRef([]);
+  const overlay = useRef(null), pens = useRef([]);
+  useLayoutEffect(() => {
+    pens.current.forEach((path, index) => {
+      path.setAttribute('d', loadingSwirls[index].pen);
+      path.setAttribute('d', smoothLoadingStroke(path));
+    });
+  }, []);
   useEffect(() => {
     const el = overlay.current;
+    const paths = pens.current.filter(Boolean);
+    const lengths = paths.map(path => path.getTotalLength());
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     let disposed = false, ready = false, drawn = reduced.matches, leaving = false;
     let ink, exit;
@@ -26,22 +34,21 @@ export default function LoadingScreen({ onComplete }) {
       leave();
     };
     if (reduced.matches) {
-      gsap.set(pens.current, { attr: { 'stroke-dashoffset': 0 } });
-      gsap.set(finishes.current, { opacity: 1 });
+      gsap.set(paths, { opacity: 1, attr: { 'stroke-dashoffset': 0 } });
     } else {
-      ink = gsap.timeline({ onComplete: completeDrawing });
-      loadingSwirls.forEach((_, index) => {
-        const start = index * 1.02;
-        ink.fromTo(pens.current[index], { attr: { 'stroke-dashoffset': 1 } }, {
-          attr: { 'stroke-dashoffset': 0 }, duration: 1, ease: 'sine.inOut',
-        }, start);
-        // Finish on the exact logo artwork, including its fine texture.
-        ink.to(finishes.current[index], { opacity: 1, duration: .12 }, start + .94);
+      ink = gsap.timeline({ onComplete: () => delay(completeDrawing, 180) });
+      const totalLength = lengths.reduce((sum, length) => sum + length, 0);
+      let position = 0;
+      paths.forEach((path, index) => {
+        const duration = lengths[index] / totalLength * 3.2;
+        ink.set(path, { opacity: 1 }, position);
+        ink.fromTo(path, { attr: { 'stroke-dashoffset': 1 } }, {
+          attr: { 'stroke-dashoffset': 0 }, duration, ease: 'none', immediateRender: false,
+        }, position);
+        position += duration;
       });
     }
 
-    const graphic = new Image();
-    graphic.src = logo;
     // Wait for fonts and the initial viewport, not offscreen portfolio photos.
     const visibleImages = [...document.querySelectorAll('.site img')].filter(img => {
       const rect = img.getBoundingClientRect();
@@ -49,7 +56,6 @@ export default function LoadingScreen({ onComplete }) {
     });
     const assets = Promise.allSettled([
       document.fonts?.ready,
-      graphic.decode(),
       ...visibleImages.map(img => img.decode()),
     ]);
     const markReady = () => { if (!disposed) { ready = true; leave(); } };
@@ -59,8 +65,7 @@ export default function LoadingScreen({ onComplete }) {
     const preferenceChanged = () => {
       if (!reduced.matches) return;
       ink?.kill();
-      gsap.set(pens.current, { attr: { 'stroke-dashoffset': 0 } });
-      gsap.set(finishes.current, { opacity: 1 });
+      gsap.set(paths, { opacity: 1, attr: { 'stroke-dashoffset': 0 } });
       drawn = true;
       if (leaving) { exit?.kill(); onComplete(); } else leave();
     };
@@ -74,17 +79,8 @@ export default function LoadingScreen({ onComplete }) {
   }, [onComplete]);
 
   return <div ref={overlay} className="loading-screen" data-phase="drawing" role="status" aria-label="Loading PROONS">
-    <svg className="loading-swirl" viewBox="315 410 405 285" aria-hidden="true" focusable="false">
-      <defs>
-        {loadingSwirls.map((swirl,index) => <React.Fragment key={swirl.id}>
-          <clipPath id={`loading-logo-${swirl.id}`} clipPathUnits="userSpaceOnUse"><polygon points={swirl.clip}/></clipPath>
-          <mask id={`loading-ink-${swirl.id}`} maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1080" style={{ maskType: 'luminance' }}>
-            <path ref={node => { pens.current[index] = node; }} d={swirl.pen} fill="none" stroke="white" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round" pathLength="1" strokeDasharray="1 1" strokeDashoffset="1"/>
-            <rect ref={node => { finishes.current[index] = node; }} width="1080" height="1080" fill="white" opacity="0"/>
-          </mask>
-        </React.Fragment>)}
-      </defs>
-      {loadingSwirls.map(swirl => <image key={swirl.id} href={logo} width="1080" height="1080" clipPath={`url(#loading-logo-${swirl.id})`} mask={`url(#loading-ink-${swirl.id})`}/>)}
+    <svg className="loading-swirl" viewBox={loadingViewBox} aria-hidden="true" focusable="false">
+      {loadingSwirls.map((swirl,index) => <path key={swirl.id} className="loading-stroke" ref={node => { pens.current[index] = node; }} d={swirl.pen} fill="none" stroke="white" strokeWidth={swirl.width} strokeLinecap="round" strokeLinejoin="round" pathLength="1" strokeDasharray="1 1" strokeDashoffset="1" opacity="0"/>)}
     </svg>
     <span className="sr-only">Loading PROONS</span>
   </div>;

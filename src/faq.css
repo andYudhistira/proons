@@ -5,6 +5,7 @@
 .faq-intro{position:sticky;top:calc(var(--about-header-height) + 40px)}
 .faq-intro p{font-family:var(--font-secondary);font-weight:300;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--brand-muted);margin:0 0 18px}
 .faq-intro h1{font-family:var(--font-heading);font-weight:400;font-size:clamp(48px,5vw,76px);line-height:1;color:var(--brand-red);margin:0;outline:none}
+.faq-plural{font-size:.55em}
 .faq-content{min-width:0}
 .faq-item{border-bottom:1px solid var(--brand-line)}
 .faq-item:first-child{border-top:1px solid var(--brand-line)}

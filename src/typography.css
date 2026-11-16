@@ -22,6 +22,7 @@
 .products-index h1,
 .custom-intro h1,
 .preview-title h2,
+.information-intro h1,
 .faq-intro h1{
  font-family:var(--font-heading);
  font-weight:var(--weight-heading);
@@ -50,6 +51,7 @@
 .custom-question legend,
 .custom-field>label,
 .custom-review-heading h3,
+.information-content h2,
 .product-accordions summary,
 .care-instructions h3,
 .preview-top{
@@ -58,6 +60,7 @@
 }
 /* Editorial/body text and controls use the Euclid family; weights may vary. */
 .about-story-copy p,
+.information-content p,
 .media-update-copy,
 .product-description,
 .product-price,

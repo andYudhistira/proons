@@ -1,12 +1,17 @@
+
 // Copy and photo slots follow the client draft, pages 6–11.
 export const aboutContent = {
-  statement: 'Chef inspired workwear for all',
+  statement: 'Chef Inspired Workwear for All',
   introduction: [
-    'Crafted for the people who are always in motion.',
-    'Inspired by the pace, mess, and movement of the kitchen.',
+    'PROONS believes workwear should never feel like a uniform.',
+    'It should move with you, support your craft, and reflect the personality behind the work.'
   ],
-  idea: 'We create workwear built for everyday work — durable enough to keep up, light enough to move in, and considered enough to wear wherever the work takes you.',
+  idea: [
+    'Inspired by the culture of professional kitchens, PROONS creates durable, comfortable, and functional workwear for modern makers — from chefs and baristas to florists, ceramic artists, bakers, and anyone who creates with their hands.',
+    'Every stitch, pocket, and fabric choice is thoughtfully considered, balancing everyday functionality with effortless style. Because the best workwear isn`t just something you wear to work — it`s something that becomes part of the way you work, create, and express yourself.'
+  ],
 };
+
 export const aboutPhotos = {
   hero: [
     { slot: 'hero/portability', alt: 'Close-up of apron straps being tied', label: 'Portability', position: 'center' },
@@ -16,9 +21,10 @@ export const aboutPhotos = {
   portrait: { slot: 'story/portrait', alt: 'PROONS apron hanging in a workspace', label: 'The everyday', position: 'center' },
   workspace: { slot: 'story/workspace', alt: 'Two people wearing PROONS aprons at work', label: 'In good company', position: 'center' },
 };
+
 export const aboutFeatures = [
-  { slot: 'features/portability', alt: 'Apron straps and portability details', label: 'Portability', position: 'center' },
-  { slot: 'features/texture', alt: 'Close-up of apron fabric texture', label: 'Detail texture / material', position: 'center' },
-  { slot: 'features/light-cool', alt: 'PROONS apron worn while working', label: 'Light & cool fabric', position: 'center' },
-  { slot: 'features/playful-color', alt: 'PROONS apron color combinations', label: 'Playful color', position: 'center' },
+  { slot: 'features/portability', alt: 'Apron straps and portability details', label: 'Portability', description: 'Workwear made easy to carry, wear, and take wherever the work happens.', position: 'center' },
+  { slot: 'features/texture', alt: 'Close-up of apron fabric texture', label: 'Versatility', description: 'Workwear designed for different crafts, professions, and everyday activities.', position: 'center' },
+  { slot: 'features/light-cool', alt: 'PROONS apron worn while working', label: 'Functionality', description: 'Practical detail designed around real working needs.', position: 'center' },
+  { slot: 'features/playful-color', alt: 'PROONS apron color combinations', label: 'Personal Style', description: 'Functional workwear that reflects the personality behind the work.', position: 'center' },
 ];

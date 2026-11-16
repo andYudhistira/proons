@@ -19,6 +19,13 @@
 .custom-choice:hover{border-color:var(--brand-red)}.custom-choice:has(input:checked){border-color:var(--brand-red);background:var(--brand-cream)}.custom-choice:has(input:focus-visible){outline:2px solid var(--brand-red);outline-offset:3px}
 .custom-choice input{accent-color:var(--brand-red);width:14px;height:14px;flex-shrink:0;margin:0;outline:none;cursor:inherit}.custom-choice>span:last-child{min-width:0}
 .custom-color-chip{width:20px;height:24px;background:linear-gradient(to bottom,var(--color-body) 78%,var(--color-trim) 78%);flex-shrink:0}
+.custom-options.custom-swatch-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.custom-choice.custom-swatch-choice{position:relative;flex-direction:column;justify-content:center;gap:8px;padding:24px 8px 10px;min-width:0;font-size:10px;text-align:center}
+.custom-swatch-choice input{position:absolute;top:7px;left:7px}
+.custom-swatch-choice img{display:block;width:100%;max-width:64px;height:auto;aspect-ratio:1;object-fit:contain}
+.custom-swatch-choice>span{line-height:1.5}
+@media(max-width:1100px){.custom-options.custom-swatch-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:350px){.custom-options.custom-swatch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .custom-field{margin-bottom:25px}.custom-field>label{font-family:var(--font-secondary);font-size:14px;font-weight:300;display:block;margin-bottom:10px}.custom-field>label>span{font-family:var(--font-body);font-size:10px;color:var(--brand-muted)}
 .custom-field input,.custom-field textarea{display:block;width:100%;min-width:0;max-width:100%;padding:14px 15px;border:1px solid var(--brand-line);border-radius:0;background:var(--brand-white);font:400 14px/1.5 var(--font-body);color:var(--brand-black);transition:border-color 200ms ease;box-sizing:border-box}
 .custom-field textarea{resize:vertical;min-height:130px}.custom-field input:focus-visible,.custom-field textarea:focus-visible{outline:2px solid var(--brand-red);outline-offset:3px}.custom-field input::placeholder,.custom-field textarea::placeholder{color:var(--brand-muted);font-size:12px}
@@ -36,7 +43,7 @@
 @media(max-width:850px){.custom-layout{gap:6%;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr)}.custom-options{grid-template-columns:1fr}.custom-step-list{gap:5px}.custom-choice{padding:14px}.custom-intro h1{font-size:42px}}
 @media(max-width:650px){
  .custom-made-page{padding:25px 6% 40px}.custom-layout{display:block}.custom-intro{position:relative;top:auto;padding:0 0 30px;margin-bottom:30px;border-bottom:1px solid var(--brand-line)}.custom-intro h1{font-size:42px;max-width:230px}.custom-intro>p{font-size:17px;max-width:255px;margin-top:18px}.custom-intro>p.custom-intro-note{font-size:12px;max-width:255px;margin-top:12px}.custom-intro>img{position:absolute;right:0;top:5px;width:55px;height:85px;margin:0}.custom-minimum{margin-top:18px}
- .custom-step-list button{font-size:8px;gap:7px}.custom-step-list{gap:8px}.custom-progress{margin:16px 0 26px}.custom-panel h2{font-size:28px;margin-bottom:26px}.custom-options{grid-template-columns:1fr 1fr;gap:8px}.custom-choice{padding:13px 10px;gap:8px;font-size:11px;min-height:56px}.custom-color-chip{width:16px;height:20px}.custom-question{margin-bottom:27px}.custom-question legend{font-size:15px}
+ .custom-step-list button{font-size:8px;gap:7px}.custom-step-list{gap:8px}.custom-progress{margin:16px 0 26px}.custom-panel h2{font-size:28px;margin-bottom:26px}.custom-options{grid-template-columns:1fr 1fr;gap:8px}.custom-choice{padding:13px 10px;gap:8px;font-size:11px;min-height:56px}.custom-question{margin-bottom:27px}.custom-question legend{font-size:15px}
  .custom-field input,.custom-field textarea{font-size:16px}.custom-actions{gap:16px}.custom-next{font-size:11px;gap:22px;padding:14px 16px}.custom-review dl>div{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:15px;font-size:11px}
 }
 @media(max-width:350px){.custom-options{grid-template-columns:1fr}.custom-next{gap:15px;padding-inline:12px}.custom-review dl>div{display:block}.custom-review dt{font-size:10px}.custom-review dd{margin-top:4px}}

@@ -9,7 +9,7 @@
 .about-page h2{font-weight:400}
 .about-eyebrow{font-size:10px;letter-spacing:1.6px;line-height:1.6}
 .about-hero{padding:0 4%}
-.about-hero-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.about-hero-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
 .about-hero-photos .about-photo{height:clamp(300px,59svh,700px)}
 .about-photo{position:relative;overflow:hidden;background:var(--brand-cream)}
 .about-photo img{display:block;width:100%;height:100%;object-fit:cover}
@@ -22,9 +22,9 @@
 .about-hero-photos>.about-photo:nth-child(2) .about-placeholder{color:var(--brand-cream)}
 .about-hero-photos>.about-photo:nth-child(3){background:#f7f7f7}
 .about-hero-caption{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:24px 0 28px;border-bottom:1px solid var(--brand-line)}
-.about-signature{display:flex;align-items:center;gap:13px;color:var(--brand-red)}
-.about-signature img{width:155px;height:57px;object-fit:cover;object-position:center 51.5%}
-.about-signature h1{font-family:'Barrio',sans-serif;font-size:36px;font-weight:400;line-height:1;outline:none}
+.about-signature{grid-column:2;display:flex;align-items:center;gap:9px;color:var(--brand-red)}
+.about-signature img{width:110px;height:40px;object-fit:cover;object-position:center 51.5%}
+.about-signature h1{font-family:'Barrio',sans-serif;font-size:28px;font-weight:400;line-height:1;outline:none}
 .about-scroll{justify-self:end;padding:10px 0;font-size:12px;display:flex;gap:30px;align-items:center}
 .about-scroll span{font-size:20px}
 .about-scroll:hover{color:var(--brand-red)}
@@ -45,6 +45,10 @@
 .about-feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .about-feature-grid figcaption{font-family:'Euclid Circular A',sans-serif;font-weight:300;display:flex;gap:12px;align-items:flex-start;text-transform:uppercase;font-size:11px;letter-spacing:.8px;line-height:1.6;min-height:48px}
 .about-feature-number{color:var(--brand-red);font-size:10px}
+.about-feature-photo{position:relative;display:block;flex:none;width:100%;aspect-ratio:4/5;min-width:0;padding:0;border:0;overflow:hidden;text-align:left}
+.about-feature-photo:focus-visible{outline:2px solid var(--brand-red);outline-offset:4px}
+.about-feature-description{position:absolute;inset:auto 0 0;display:block;max-height:100%;overflow:auto;padding:32px clamp(12px,1.5vw,24px) clamp(12px,1.5vw,24px);background:linear-gradient(transparent,color-mix(in srgb,var(--brand-red) 80%,transparent) 35%);color:var(--brand-white);font-family:var(--font-body);font-weight:400;font-size:clamp(12px,1.1vw,16px);line-height:1.5;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity 240ms var(--ease-out),transform 320ms var(--ease-out);scrollbar-width:thin}
+.about-feature-photo[aria-expanded="true"] .about-feature-description{opacity:1;transform:none;pointer-events:auto}
 .about-feature-grid .about-photo{aspect-ratio:4/5}
 .about-feature-grid .placeholder-label{font-size:clamp(18px,2vw,29px)}
 .about-feature-grid figure:nth-child(even) .about-photo{background:#f7f7f7}
@@ -60,7 +64,6 @@
  .landing-content>footer{min-height:70px;padding:12px 6% 18px;gap:12px}
  .landing-content>footer .hint{font-size:8px;line-height:1.8}
  .about-hero{padding:0 4%}
- .about-hero-photos{gap:4px}
  .about-hero-photos .about-photo{height:clamp(240px,43svh,380px)}
  .about-hero-photos .about-placeholder{padding:14px 6px}
  .about-placeholder:before{inset:8px}
@@ -69,9 +72,9 @@
  .about-hero-photos .placeholder-caption{font-size:6px;letter-spacing:.6px}
  .about-hero-caption{grid-template-columns:1fr auto;gap:16px;padding:20px 0}
  .about-hero-caption>.about-eyebrow{font-size:8px;letter-spacing:1px}
- .about-signature{justify-self:end;gap:8px}
- .about-signature img{width:100px;height:35px}
- .about-signature h1{font-size:27px}
+ .about-signature{grid-column:1/-1;justify-self:center;gap:6px}
+ .about-signature img{width:85px;height:31px}
+ .about-signature h1{font-size:22px}
  .about-scroll{grid-column:1/-1;justify-self:start;font-size:11px;gap:22px;padding:0}
  .about-statement{padding:75px 7%;grid-template-columns:1fr 75px;gap:15px}
  .about-statement h2{font-size:28px;letter-spacing:-.6px}
@@ -97,7 +100,7 @@
  .about-end button{font-size:12px;padding:14px 0}
  .about-footer{padding:18px 6%}
 }
-@media(max-width:350px){.about-story-left{grid-template-columns:1fr}.about-story-left>.about-photo{width:70%;min-height:0}.about-hero-caption{gap:10px}.about-signature img{width:85px}}
+@media(max-width:350px){.about-story-left{grid-template-columns:1fr}.about-story-left>.about-photo{width:70%;min-height:0}.about-hero-caption{gap:10px}.about-signature img{width:75px;height:27px}}
 /* Four screens: client draft pages 6, 7, 9, and 11. */
 :root{--about-header-height:104px;--about-screen-height:calc(100svh - var(--about-header-height))}
 html.about-scroll-mode{scroll-snap-type:y proximity;scroll-padding-top:var(--about-header-height)}

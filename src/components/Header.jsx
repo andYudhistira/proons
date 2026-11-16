@@ -32,7 +32,7 @@ export default function Header({ onProducts, onHome, onAbout, onMedia, onContact
     return () => { document.removeEventListener('keydown', key); document.removeEventListener('pointerdown', outside); };
   }, [menu]);
   const select = action => { setMenu(false); action(); };
-  return <header ref={header} className="header landing-header">
+  return <header ref={header} className={`header landing-header${menu ? ' menu-open' : ''}`}>
     <button ref={toggle} className="menu-toggle" aria-expanded={menu} aria-controls="navigation" onClick={() => {setSearchOpen(false);setMenu(!menu);}}>{menu ? 'Close −' : 'Menu +'}</button>
     <nav id="navigation" className={`primary-nav${menu ? ' open' : ''}`} aria-label="Main navigation">
       <button className="nav-about" aria-current={page === 'about' ? 'page' : undefined} onClick={() => select(onAbout)}>About</button>

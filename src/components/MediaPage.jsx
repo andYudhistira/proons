@@ -15,7 +15,7 @@ export default function MediaPage({ disabled, onClient }) {
       {index===mediaUpdates.length-1&&<button className="media-next" onClick={()=>{clients.current?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});clients.current?.focus({preventScroll:true});}}>Portfolio / Our clients <span aria-hidden="true">↓</span></button>}
     </article>)}
     <section className="media-clients" ref={clients} tabIndex={-1} aria-labelledby="clients-heading">
-      <div className="media-clients-heading"><p className="media-eyebrow">PORTFOLIO</p><h2 id="clients-heading">Our clients</h2></div>
+      <div className="media-clients-heading"><p className="media-eyebrow">PORTFOLIO</p><h2 id="clients-heading">Proons On</h2></div>
       <ClientGallery disabled={disabled} onOpen={onClient}/>
     </section>
   </main>;

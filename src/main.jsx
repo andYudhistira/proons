@@ -11,6 +11,8 @@ import ProductsIndex from './components/ProductsIndex';
 import CustomMadePage from './components/CustomMadePage';
 import { createCustomDraft } from './customOrder';
 import FaqPage from './components/FaqPage';
+import InformationPage from './components/InformationPage';
+import { informationPages } from './informationContent';
 import ProductPreview from './components/ProductPreview';
 import ClientPanel from './components/ClientPanel';
 import { contact } from './siteConfig';
@@ -27,6 +29,7 @@ import './productsIndex.css';
 import './customMade.css';
 import './productPreview.css';
 import './faq.css';
+import './information.css';
 import './footer.css';
 import './typography.css';
 import './motion.css';
@@ -41,6 +44,7 @@ const currentRoute = () => {
     if (collections.some(product=>product.id===id)) return {page:'products',view:'detail',productId:id};
     return {page:'products',view:'index'};
   }
+  if (Object.hasOwn(informationPages, path)) return {page:'information',documentId:path};
   return {page: ['about','media','faq'].includes(path)?path:'home'};
 };
 
@@ -78,12 +82,12 @@ function App() {
   }, []);
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
-    document.title = page === 'products' ? `${route.view === 'detail' ? collections.find(product=>product.id===route.productId).label : {index:'Products',collection:'Vol. 1',custom:'Custom Made'}[route.view]} — PROONS` : ({about:'About — PROONS',media:'Media — PROONS',faq:'FAQ — PROONS'}[page] || 'PROONS');
+    document.title = page === 'information' ? `${informationPages[route.documentId].title} — PROONS` : page === 'products' ? `${route.view === 'detail' ? collections.find(product=>product.id===route.productId).label : {index:'Products',collection:'Vol. 1',custom:'Custom Made'}[route.view]} — PROONS` : ({about:'About — PROONS',media:'Media — PROONS',faq:'FAQs — PROONS'}[page] || 'PROONS');
     if (!document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const animation = document.querySelector('.site').animate([{opacity:0},{opacity:1}], {duration:300,easing:'ease-out'});
       return () => animation.cancel();
     }
-  }, [page, route.view, route.productId]);
+  }, [page, route.view, route.productId, route.documentId]);
   useEffect(() => {
     if (!modal && !loading) return;
     const previous = document.body.style.overflow;
@@ -123,6 +127,10 @@ function App() {
     if (page === 'faq') window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     else location.hash = '/faq';
   };
+  const openInformation = id => {
+    if (page === 'information' && route.documentId === id) window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    else location.hash = `/${id}`;
+  };
   const openProduct = (id = 'sage-berry') => {
     setPreviewProduct(null);
     location.hash = `/products/${id}`;
@@ -139,7 +147,7 @@ function App() {
   };
 
   return <>
-    <div className={`site${page !== 'home' ? ` ${page}-site` : ''}`} inert={modal || loading ? true : undefined} aria-busy={loading || undefined}>
+    <div className={`site ${page}-site`} inert={modal || loading ? true : undefined} aria-busy={loading || undefined}>
       <Header page={page} query={query} onQueryChange={setQuery} onAbout={openAbout} onProducts={openProducts} onHome={resetGallery} onMedia={openMedia} onContact={openContact}/>
       <div className="landing-content" hidden={page !== 'home'}>
         <Gallery items={items} reset={reset} disabled={modal || loading || page !== 'home'} onOpen={(material,target)=>{origin.current=target;setPreviewProduct({product:collections.find(product=>product.id===material.collectionId),initialPhoto:material.pose-1});}}/>
@@ -147,13 +155,14 @@ function App() {
           <div className="hint"><span className="drag-icon">✥</span><span>Drag to explore <b>·</b> Scroll to zoom <b>·</b> Click to view</span></div>
           <button className="footer-scroll-link" aria-label="Explore footer" onClick={()=>document.getElementById('site-footer')?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}>More ↓</button>
           <button className="contact-trigger" aria-label="Contact us" onClick={e => openContact(e.currentTarget)}>
-            <span className="contact-label">Contact us<span>Let’s talk ↗</span></span>
+            <span className="contact-label">Contact us</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8H5l-4 3 1.5-6A8 8 0 1 1 20 11.5Z"/><path d="M7 10h8M7 14h5"/></svg>
           </button>
         </div>
         <div className="sr-only" role="status">{new Set(items.map(m => m.collectionId)).size} colors found</div>
       </div>
       {page === 'faq' && <FaqPage onContact={openContact}/>}
+      {page === 'information' && <InformationPage pageId={route.documentId}/>}
       {page === 'about' && <AboutPage onProducts={openProducts} onContact={openContact}/>}
       {page === 'products' && route.view === 'index' && <ProductsIndex/>}
       {page === 'products' && route.view === 'collection' && <ProductsIndex volume/>}
@@ -161,7 +170,7 @@ function App() {
       {page === 'products' && route.view === 'detail' && <ProductPage key={route.productId} productId={route.productId} onVariant={openProduct}/>}
       {page === 'media' && <MediaPage disabled={modal || loading} onClient={(client,target)=>{origin.current=target;setSelectedClient(client);}}/>}
     </div>
-    <div className="site-footer-shell" inert={modal || loading?true:undefined}><SiteFooter onHome={resetGallery} onAbout={openAbout} onProducts={openProducts} onMedia={openMedia} onFaq={openFaq} onContact={openContact} onSoon={openSoon}/></div>
+    <div className="site-footer-shell" inert={modal || loading?true:undefined}><SiteFooter onHome={resetGallery} onAbout={openAbout} onProducts={openProducts} onMedia={openMedia} onFaq={openFaq} onContact={openContact} onInformation={openInformation} activeInformationId={route.documentId}/></div>
     {loading && <LoadingScreen onComplete={finishLoading}/>}
     {soon && <DetailPanel title={soon} contact={soon === 'Contacts' ? contact : null} onClose={close}/>}
     {previewProduct && <ProductPreview product={previewProduct.product} initialPhoto={previewProduct.initialPhoto} onClose={close} onDetails={openProduct}/>}
