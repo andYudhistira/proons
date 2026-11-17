@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { logo } from '../materials';
+import ResponsiveImage from './ResponsiveImage';
 export default function Header({ onProducts, onHome, onAbout, onMedia, onContact, page, query, onQueryChange }) {
   const [menu, setMenu] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -37,7 +38,7 @@ export default function Header({ onProducts, onHome, onAbout, onMedia, onContact
     <nav id="navigation" className={`primary-nav${menu ? ' open' : ''}`} aria-label="Main navigation">
       <button className="nav-about" aria-current={page === 'about' ? 'page' : undefined} onClick={() => select(onAbout)}>About</button>
       <button className="nav-products" aria-current={page === 'products' ? 'page' : undefined} onClick={() => select(onProducts)}>Products</button>
-      <button className="brand" onClick={() => select(onHome)} aria-label="PROONS — back to collections"><img src={logo} alt="PROONS" draggable="false"/></button>
+      <button className="brand" onClick={() => select(onHome)} aria-label="PROONS — back to collections"><ResponsiveImage src={logo} sizes="180px" loading="eager" fetchPriority="high" alt="PROONS" draggable="false"/></button>
       <button className="nav-media" aria-current={page === 'media' ? 'page' : undefined} onClick={() => select(onMedia)}>Media</button>
       <div className="nav-actions">
         <button className="nav-contacts" onClick={e => {const target=menu?toggle.current:e.currentTarget;select(()=>onContact(target));}}>Contacts</button>

@@ -1,9 +1,5 @@
-const files = import.meta.glob('/public/media/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}', {
-  eager: true, query: '?url', import: 'default',
-});
-export const mediaPhotoUrls = Object.fromEntries(Object.entries(files).map(([path, url]) => [
-  path.replace('/public/media/', '').replace(/\.[^.]+$/, ''), url.replace(/^\/public\//, '/'),
-]));
+import { photoUrls } from './imageAssets';
+export const mediaPhotoUrls = photoUrls('media');
 export function clientPhotos(client) {
   const prefix = `clients/${client.id}/`;
   const slots = Object.keys(mediaPhotoUrls).filter(slot => slot.startsWith(prefix) && /^\d+$/.test(slot.slice(prefix.length)))

@@ -14,7 +14,7 @@ export default function AboutFeature({ photo, index }) {
       onBlur={() => setExpanded(false)}
       onClick={event => { if (event.detail === 0) setExpanded(value => !value); }}
       onKeyDown={event => { if (event.key === 'Escape') { event.preventDefault(); setExpanded(false); } }}>
-      <AboutPhoto photo={photo}/>
+      <AboutPhoto photo={photo} sizes="(max-width: 650px) 43vw, 23vw"/>
       <span className="about-feature-description" id={descriptionId} aria-hidden={!expanded}>{photo.description}</span>
     </button>
   </figure>;

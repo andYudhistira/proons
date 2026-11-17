@@ -16,8 +16,8 @@ export default function ProductPage({ productId, onVariant }) {
   return <main className="product-page" aria-labelledby="product-heading">
     <div className="product-layout">
       <div className="product-visual">
-        <div className="product-photo-main"><ProductPhoto key={photos[activePhoto].slot} photo={photos[activePhoto]} label={product.label}/></div>
-        <div className="product-thumbnails" role="group" aria-label={`${product.label} product photos`}>{photos.map((photo,index)=><button key={photo.slot} className={index===activePhoto?'is-active':''} aria-pressed={index===activePhoto} aria-label={`View ${product.label} photo ${index+1}`} onClick={()=>setActivePhoto(index)}><ProductPhoto photo={photo} label={product.label}/></button>)}</div>
+        <div className="product-photo-main"><ProductPhoto key={photos[activePhoto].slot} photo={photos[activePhoto]} label={product.label} fetchPriority="high"/></div>
+        <div className="product-thumbnails" role="group" aria-label={`${product.label} product photos`}>{photos.map((photo,index)=><button key={photo.slot} className={index===activePhoto?'is-active':''} aria-pressed={index===activePhoto} aria-label={`View ${product.label} photo ${index+1}`} onClick={()=>setActivePhoto(index)}><ProductPhoto photo={photo} label={product.label} sizes="90px" loading="lazy"/></button>)}</div>
       </div>
       <section className="product-info" aria-label="Product information">
         <nav className="product-breadcrumb" aria-label="Breadcrumb"><a href="#/products">Products</a><span aria-hidden="true">/</span><a href="#/products/vol-1">Vol. 1</a><span aria-hidden="true">/</span><span>{product.label}</span></nav>

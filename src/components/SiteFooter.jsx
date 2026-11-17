@@ -1,14 +1,15 @@
 import React from 'react';
 import { contact } from '../siteConfig';
 import { informationPages } from '../informationContent';
+import ResponsiveImage from './ResponsiveImage';
 export default function SiteFooter({ onHome, onAbout, onProducts, onMedia, onFaq, onContact, onInformation, activeInformationId }) {
   const routeLink=(event,action)=>{event.preventDefault();action();};
   return <footer id="site-footer" className="site-footer" aria-label="PROONS footer">
     <div className="site-footer-main">
       <div className="site-footer-brand">
-        <button className="footer-logo" onClick={onHome} aria-label="PROONS — back to home"><img src="/assets/PROONS-LOGO-(WHITE).png" alt="PROONS" draggable="false"/></button>
+        <button className="footer-logo" onClick={onHome} aria-label="PROONS — back to home"><ResponsiveImage src="/assets/PROONS-LOGO-(WHITE).png" sizes="240px" alt="PROONS" draggable="false"/></button>
         <p>Chef Inspired Workwear for All.</p>
-        <img className="footer-doodle" src="/assets/SUPERGRAPHIC-BALLOON-WHISK.png" alt="" aria-hidden="true"/>
+        <ResponsiveImage className="footer-doodle" src="/assets/SUPERGRAPHIC-BALLOON-WHISK.png" sizes="180px" alt="" aria-hidden="true"/>
       </div>
       <nav className="footer-group" aria-label="Explore PROONS"><h2>Explore</h2><a href="#/about" onClick={e=>routeLink(e,onAbout)}>About</a><a href="#/products" onClick={e=>routeLink(e,onProducts)}>Products</a><a href="#/media" onClick={e=>routeLink(e,onMedia)}>Media</a></nav>
       <nav className="footer-group" aria-label="Information"><h2>Information</h2><button onClick={e=>onContact(e.currentTarget)}>Contact Us</button>{Object.entries(informationPages).map(([id,content])=><a key={id} href={`#/${id}`} aria-current={activeInformationId===id?'page':undefined} onClick={e=>routeLink(e,()=>onInformation(id))}>{content.title}</a>)}<a href="#/faq" onClick={e=>routeLink(e,onFaq)}>FAQs</a></nav>

@@ -3,6 +3,7 @@ import AboutPhoto from './AboutPhoto';
 import AboutFeature from './AboutFeature';
 import { aboutContent, aboutPhotos, aboutFeatures } from '../aboutContent';
 import { logo } from '../materials';
+import ResponsiveImage from './ResponsiveImage';
 export default function AboutPage({ onProducts, onContact }) {
   const heading = useRef(null), story = useRef(null);
   useLayoutEffect(() => {
@@ -12,15 +13,15 @@ export default function AboutPage({ onProducts, onContact }) {
   }, []);
   return <main className="about-page" aria-labelledby="about-heading">
     <section className="about-hero" aria-label="About PROONS">
-      <div className="about-hero-photos">{aboutPhotos.hero.map(photo => <AboutPhoto key={photo.slot} photo={photo}/>)}</div>
+      <div className="about-hero-photos">{aboutPhotos.hero.map((photo,index) => <AboutPhoto key={photo.slot} photo={photo} sizes="31vw" loading="eager" fetchPriority={index === 0 ? 'high' : undefined}/>)}</div>
       <div className="about-hero-caption">
-        <div className="about-signature"><img src={logo} alt="PROONS"/><h1 id="about-heading" tabIndex={-1} ref={heading}>ON.</h1></div>
+        <div className="about-signature"><ResponsiveImage src={logo} sizes="110px" alt="PROONS"/><h1 id="about-heading" tabIndex={-1} ref={heading}>ON.</h1></div>
         <button className="about-scroll" onClick={() => {story.current?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});story.current?.focus({preventScroll:true});}}>Our story <span aria-hidden="true">↓</span></button>
       </div>
     </section>
     <section className="about-statement" aria-label="Our point of view">
       <h2>{aboutContent.statement}</h2>
-      <img src="/assets/SUPERGRAPHIC-PASTA.png" alt="" aria-hidden="true"/>
+      <ResponsiveImage src="/assets/SUPERGRAPHIC-PASTA.png" sizes="(max-width: 650px) 85px, 320px" alt="" aria-hidden="true"/>
     </section>
     <section className="about-story" ref={story} tabIndex={-1} aria-labelledby="meet-heading">
       <div className="about-story-left">

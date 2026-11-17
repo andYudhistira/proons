@@ -1,9 +1,5 @@
-const files = import.meta.glob('/public/products/vol-1/**/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}', {
-  eager: true, query: '?url', import: 'default',
-});
-const urls = Object.fromEntries(Object.entries(files).map(([path,url])=>[
-  path.replace('/public/products/vol-1/','').replace(/\.[^.]+$/,''),url.replace(/^\/public\//,'/'),
-]));
+import { photoUrls } from './imageAssets';
+const urls = photoUrls('products/vol-1');
 export function productPhotos(product) {
   const prefix=`${product.id}/`;
   const slots=Object.keys(urls).filter(key=>key.startsWith(prefix)&&/^\d+$/.test(key.slice(prefix.length)))

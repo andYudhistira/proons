@@ -4,6 +4,8 @@ React + Vite, GSAP Draggable + InertiaPlugin. Local only.
 
 ## Run
 
+Requires Node.js 20.9 or newer.
+
 ```sh
 npm install
 npm run dev
@@ -126,4 +128,10 @@ The Vol. 1 listing prefers `public/products/vol-1/{color-id}/cover.jpg` for each
 
 ### Swirl loading screen
 
-`src/components/LoadingScreen.jsx` draws `public/assets/Group 3.svg` directly in white on the brand-red background. `src/loadingStroke.js` reconnects exported sections into one open path per swirl. Rough-guide branches use minimal returns along existing lines to keep the pen continuous. The reference is sampled at uniform distances, its angular corners are softened, and tangent-continuous cubic curves preserve the start, end, and overall shape. Rounded caps and joins keep the 8-unit strokes smooth. The same smoothed paths remain as the final result: there is no reveal mask, crossfade, or transition to another logo. Both swirls draw at a steady speed over about 3.2 seconds, followed by a short hold and dismissal of the overlay. The page remains inert until loading exits. Fonts and visible initial images are awaited, with a six-second asset deadline. Reduced motion displays the complete smoothed strokes immediately. In-app navigation does not replay loading; header artwork stays separate.
+`src/components/LoadingScreen.jsx` draws `public/assets/Group 3.svg` directly in white on the brand-red background. `src/loadingStroke.js` reconnects exported sections into one open path per swirl. Rough-guide branches use minimal returns along existing lines to keep the pen continuous. The reference is sampled at uniform distances, its angular corners are softened, and tangent-continuous cubic curves preserve the start, end, and overall shape. Rounded caps and joins keep the 8-unit strokes smooth. The same smoothed paths remain as the final result: there is no reveal mask, crossfade, or transition to another logo. Both swirls draw at a steady speed over about 3.2 seconds, followed by a short hold and dismissal of the overlay. The intro only runs on desktop; screens up to 768px and devices with a coarse touch pointer skip it entirely, with no scroll or interaction lock. Its animation module is loaded only when the intro is used. On desktop, the page remains inert until loading exits. Fonts and visible initial images are awaited, with a six-second asset deadline. Reduced motion displays the complete smoothed strokes immediately. In-app navigation does not replay loading; header artwork stays separate.
+
+### Image delivery
+
+`vite.config.js` uses `scripts/image-optimizer.mjs` and Sharp to generate responsive WebP derivatives at up to 480, 960, and 1600 pixels wide. Originals in `public/` remain untouched, including transparent model PNGs. EXIF orientation and transparency are preserved. `.image-cache/` is ignored by Git and rebuilt automatically by `npm run dev` and `npm run build`; unchanged photos reuse the cache. During development, changing, adding, or removing a photo regenerates the manifest and reloads the page. If the external-drive watcher misses a change, restart the dev server.
+
+`ResponsiveImage` supplies dimensions, `srcset`, per-layout `sizes`, and asynchronous decoding. Above-the-fold hero/product images load eagerly; thumbnails request smaller variants; offscreen photos and portfolio images load lazily. The homepage gallery mounts only on the homepage. Production output includes optimized photo collections instead of full-resolution originals; brand asset originals remain available for the favicon and CSS. Content-hashed derivative URLs prevent stale replaced photos and support long-lived caching.

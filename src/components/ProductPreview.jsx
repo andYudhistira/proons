@@ -20,10 +20,10 @@ export default function ProductPreview({ product, initialPhoto = 0, onClose, onD
         const dx=e.clientX-start.x,dy=e.clientY-start.y;
         if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.2)move(dx<0?1:-1);
       }} onPointerCancel={()=>{swipe.current=null;}}>
-        <ProductPhoto key={photos[active].slot} photo={photos[active]} label={product.label}/>
+        <ProductPhoto key={photos[active].slot} photo={photos[active]} label={product.label} sizes="(max-width: 650px) 90vw, 600px" fetchPriority="high"/>
       </div>
       <div className="preview-controls"><button aria-label="Previous photo" onClick={()=>move(-1)}>←</button><span role="status" aria-live="polite" aria-atomic="true">{String(active+1).padStart(2,'0')} <span>/ {String(photos.length).padStart(2,'0')}</span></span><button aria-label="Next photo" onClick={()=>move(1)}>→</button></div>
-      <div className="preview-thumbnails" role="group" aria-label="Choose preview photo">{photos.map((photo,index)=><button key={photo.slot} aria-label={`Show ${product.label} photo ${index+1}`} aria-pressed={active===index} className={active===index?'is-active':''} onClick={()=>setActive(index)}><ProductPhoto photo={photo} label={product.label}/></button>)}</div>
+      <div className="preview-thumbnails" role="group" aria-label="Choose preview photo">{photos.map((photo,index)=><button key={photo.slot} aria-label={`Show ${product.label} photo ${index+1}`} aria-pressed={active===index} className={active===index?'is-active':''} onClick={()=>setActive(index)}><ProductPhoto photo={photo} label={product.label} sizes="80px" loading="lazy"/></button>)}</div>
       <a className="preview-details-link" href={`#/products/${product.id}`} onClick={e=>{e.preventDefault();onDetails(product.id);}}>View product details <span aria-hidden="true">↗</span></a>
     </div>
   </dialog>;

@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { customColorSwatches, customOptions, customSteps, customOrderSummary, customOrderUrl, minimumCustomQuantity, toggleCustomChoice, validateCustomStep } from '../customOrder';
 import { collections } from '../materials';
+import ResponsiveImage from './ResponsiveImage';
 
 function Choices({ name, label, hint, note, options, value, onChange, multiple = false, error, swatches = [] }) {
   const swatchesByLabel = new Map(swatches.map(swatch => [swatch.label, swatch]));
@@ -12,7 +13,7 @@ function Choices({ name, label, hint, note, options, value, onChange, multiple =
     const color = collections.find(product => product.label === option);
     return <label className={`custom-choice${swatch ? ' custom-swatch-choice' : ''}`} key={option}>
       <input type={multiple ? 'checkbox' : 'radio'} name={name} value={option} checked={multiple ? value.includes(option) : value === option} onChange={() => onChange(multiple ? toggleCustomChoice(value, option) : option)}/>
-      {swatch && <img src={swatch.image} alt="" decoding="async"/>}
+      {swatch && <ResponsiveImage src={swatch.image} sizes="(max-width: 650px) 25vw, 150px" alt=""/>}
       {color && <span className="custom-color-chip" style={{ '--color-body': color.chip.body, '--color-trim': color.chip.trim }} aria-hidden="true"/>}<span>{option}</span>
     </label>;
   };
@@ -64,7 +65,7 @@ export default function CustomMadePage({ draft, setDraft, step, setStep }) {
   return <main className="custom-made-page" lang="en" aria-labelledby="custom-heading">
     <nav className="product-breadcrumb" aria-label="Breadcrumb"><a href="#/products">Products</a><span aria-hidden="true">/</span><span>Custom Made</span></nav>
     <div className="custom-layout">
-      <aside className="custom-intro"><h1 id="custom-heading">Custom Made</h1><p>Let’s make an apron that feels like you.</p><p className="custom-intro-note">Share your preferences. We’ll help confirm the materials, colors, and details together.</p><span className="custom-minimum">Custom orders from {minimumCustomQuantity} pcs</span><img src="/assets/SUPERGRAPHIC-BALLOON-WHISK.png" alt="" aria-hidden="true"/></aside>
+      <aside className="custom-intro"><h1 id="custom-heading">Custom Made</h1><p>Let’s make an apron that feels like you.</p><p className="custom-intro-note">Share your preferences. We’ll help confirm the materials, colors, and details together.</p><span className="custom-minimum">Custom orders from {minimumCustomQuantity} pcs</span><ResponsiveImage src="/assets/SUPERGRAPHIC-BALLOON-WHISK.png" sizes="180px" alt="" aria-hidden="true"/></aside>
       <section className="custom-panel" ref={panel} aria-labelledby="custom-step-title">
         <ol className="custom-step-list" aria-label="Your custom brief">{customSteps.map((label, index) => <li key={label}><button type="button" disabled={index > step} aria-current={index === step ? 'step' : undefined} onClick={() => go(index)}><span>{String(index + 1).padStart(2, '0')}</span><span>{label}</span></button></li>)}</ol>
         <div className="custom-progress" role="progressbar" aria-label="Custom brief progress" aria-valuemin={1} aria-valuemax={5} aria-valuenow={step + 1} aria-valuetext={`Step ${step + 1} of 5: ${customSteps[step]}`}><span style={{ width: `${(step + 1) * 20}%` }}/></div>

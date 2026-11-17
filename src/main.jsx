@@ -1,8 +1,7 @@
-import React, { useState, useMemo, useRef, useCallback, useEffect, useLayoutEffect } from 'react';
+import React, { Suspense, lazy, useState, useMemo, useRef, useCallback, useEffect, useLayoutEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import Header from './components/Header';
-import LoadingScreen from './components/LoadingScreen';
 import SiteFooter from './components/SiteFooter';
 import AboutPage from './components/AboutPage';
 import MediaPage from './components/MediaPage';
@@ -36,6 +35,8 @@ import './motion.css';
 import './cursor.css';
 import './loading.css';
 
+const LoadingScreen = lazy(() => import('./components/LoadingScreen'));
+
 const currentRoute = () => {
   const [path,id] = location.hash.replace(/^#\/?/, '').split('/');
   if (path === 'products') {
@@ -49,7 +50,7 @@ const currentRoute = () => {
 };
 
 function App() {
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(() => !matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)').matches);
   const finishLoading = useCallback(() => setLoading(false), []);
   const [route, setRoute] = useState(currentRoute);
   const page = route.page;
@@ -149,7 +150,7 @@ function App() {
   return <>
     <div className={`site ${page}-site`} inert={modal || loading ? true : undefined} aria-busy={loading || undefined}>
       <Header page={page} query={query} onQueryChange={setQuery} onAbout={openAbout} onProducts={openProducts} onHome={resetGallery} onMedia={openMedia} onContact={openContact}/>
-      <div className="landing-content" hidden={page !== 'home'}>
+      {page === 'home' && <div className="landing-content">
         <Gallery items={items} reset={reset} disabled={modal || loading || page !== 'home'} onOpen={(material,target)=>{origin.current=target;setPreviewProduct({product:collections.find(product=>product.id===material.collectionId),initialPhoto:material.pose-1});}}/>
         <div className="landing-controls" role="group" aria-label="Gallery controls">
           <div className="hint"><span className="drag-icon">✥</span><span>Drag to explore <b>·</b> Scroll to zoom <b>·</b> Click to view</span></div>
@@ -160,7 +161,7 @@ function App() {
           </button>
         </div>
         <div className="sr-only" role="status">{new Set(items.map(m => m.collectionId)).size} colors found</div>
-      </div>
+      </div>}
       {page === 'faq' && <FaqPage onContact={openContact}/>}
       {page === 'information' && <InformationPage pageId={route.documentId}/>}
       {page === 'about' && <AboutPage onProducts={openProducts} onContact={openContact}/>}
@@ -171,7 +172,7 @@ function App() {
       {page === 'media' && <MediaPage disabled={modal || loading} onClient={(client,target)=>{origin.current=target;setSelectedClient(client);}}/>}
     </div>
     <div className="site-footer-shell" inert={modal || loading?true:undefined}><SiteFooter onHome={resetGallery} onAbout={openAbout} onProducts={openProducts} onMedia={openMedia} onFaq={openFaq} onContact={openContact} onInformation={openInformation} activeInformationId={route.documentId}/></div>
-    {loading && <LoadingScreen onComplete={finishLoading}/>}
+    {loading && <Suspense fallback={null}><LoadingScreen onComplete={finishLoading}/></Suspense>}
     {soon && <DetailPanel title={soon} contact={soon === 'Contacts' ? contact : null} onClose={close}/>}
     {previewProduct && <ProductPreview product={previewProduct.product} initialPhoto={previewProduct.initialPhoto} onClose={close} onDetails={openProduct}/>}
     {selectedClient && <ClientPanel client={selectedClient} onClose={close}/>}

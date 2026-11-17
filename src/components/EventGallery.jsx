@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useRef, useState } from 'react';
 import { eventPhotos } from '../mediaAssets';
 import MediaPhoto from './MediaPhoto';
 
-export default function EventGallery({ event }) {
+export default function EventGallery({ event, priority = false }) {
   const photos = eventPhotos(event), count = photos.length + 1;
   const [active, setActive] = useState(0);
   const track = useRef(null), current = useRef(0), target = useRef(null), frame = useRef(null);
@@ -51,12 +51,12 @@ export default function EventGallery({ event }) {
       if (event.key in moves) { event.preventDefault(); go(moves[event.key]); }
     }}>
       <div className="event-gallery-slide media-event-layout" role="group" aria-roledescription="slide" aria-label={`Cover, 1 of ${count}`} aria-hidden={active !== 0 || undefined}>
-        <MediaPhoto className="event-poster" photo={event.photos[0]}/>
-        <MediaPhoto className="event-venue" photo={event.photos[1]}/>
-        <MediaPhoto className="event-kitchen" photo={event.photos[2]}/>
+        <MediaPhoto className="event-poster" photo={event.photos[0]} sizes="(max-width: 650px) 24vw, 20vw" loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined}/>
+        <MediaPhoto className="event-venue" photo={event.photos[1]} sizes="(max-width: 650px) 62vw, 52vw" loading={priority ? 'eager' : 'lazy'}/>
+        <MediaPhoto className="event-kitchen" photo={event.photos[2]} sizes="(max-width: 650px) 90vw, 16vw"/>
       </div>
       {photos.map((photo,index) => <div className="event-gallery-slide" key={photo.slot} role="group" aria-roledescription="slide" aria-label={`Photo ${index+1}, ${index+2} of ${count}`} aria-hidden={active !== index+1 || undefined}>
-        <MediaPhoto photo={photo} className="event-gallery-photo" loading="lazy"/>
+        <MediaPhoto photo={photo} className="event-gallery-photo" sizes="90vw" loading="lazy"/>
       </div>)}
     </div>
     {count > 1 && <div className="event-gallery-controls">
