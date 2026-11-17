@@ -1,10 +1,19 @@
 :root{--ease-out:cubic-bezier(.22,1,.36,1);--motion-short:180ms;--motion-medium:340ms}
 html{scroll-behavior:smooth}
-/* Crossfade snapshots during navigation, with no artificial loading delay. */
-::view-transition-old(root){animation:page-leave 180ms ease-out both}
-::view-transition-new(root){animation:page-arrive 380ms var(--ease-out) both}
+/* Short, restrained page changes; keep the header steady. */
+.landing-header{view-transition-name:site-header}
+::view-transition{pointer-events:none}
+::view-transition-group(root){animation-duration:280ms;overflow:clip}
+::view-transition-image-pair(root){isolation:isolate}
+::view-transition-old(root){animation:page-leave 140ms ease-out both;mix-blend-mode:normal}
+::view-transition-new(root){animation:page-arrive 280ms var(--ease-out) both;mix-blend-mode:normal}
+::view-transition-group(site-header){z-index:2;animation:none}
+::view-transition-old(site-header){animation:page-header-leave 160ms ease-out both}
+::view-transition-new(site-header){animation:page-header-arrive 160ms ease-out both}
 @keyframes page-leave{to{opacity:0}}
-@keyframes page-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes page-arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes page-header-leave{to{opacity:0}}
+@keyframes page-header-arrive{from{opacity:0}to{opacity:1}}
 
 button,a,summary{ -webkit-tap-highlight-color:transparent;transition:color var(--motion-short) ease,background-color var(--motion-short) ease,border-color var(--motion-short) ease,opacity var(--motion-short) ease }
 .product-order-link,.preview-details-link,.close,.preview-controls button,.zoom-controls button{transition:color var(--motion-short) ease,background-color var(--motion-short) ease,border-color var(--motion-short) ease,transform var(--motion-short) var(--ease-out)}
@@ -30,5 +39,5 @@ button,a,summary{ -webkit-tap-highlight-color:transparent;transition:color var(-
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
- ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
 }

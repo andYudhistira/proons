@@ -33,7 +33,6 @@ import './footer.css';
 import './typography.css';
 import './motion.css';
 import './cursor.css';
-import './loading.css';
 
 const LoadingScreen = lazy(() => import('./components/LoadingScreen'));
 
@@ -50,8 +49,12 @@ const currentRoute = () => {
 };
 
 function App() {
-  const [loading, setLoading] = useState(() => !matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)').matches);
-  const finishLoading = useCallback(() => setLoading(false), []);
+  const [loading, setLoading] = useState(() => document.documentElement.dataset.intro === 'loading');
+  const finishLoading = useCallback(() => {
+    document.documentElement.dataset.intro = 'done';
+    document.getElementById('boot-loader')?.remove();
+    setLoading(false);
+  }, []);
   const [route, setRoute] = useState(currentRoute);
   const page = route.page;
   const [query, setQuery] = useState('');
@@ -63,6 +66,7 @@ function App() {
   const [customStep, setCustomStep] = useState(0);
   const origin = useRef(null);
   const pageTransition = useRef(null);
+  const previousRoute = useRef(route);
   const items = useMemo(() => materials.filter(m =>
     [m.label, m.code, m.color].join(' ').toLowerCase().includes(query.trim().toLowerCase())
   ), [query]);
@@ -79,14 +83,23 @@ function App() {
       } else commit();
     };
     window.addEventListener('hashchange', updatePage);
-    return () => { window.removeEventListener('hashchange', updatePage); pageTransition.current?.skipTransition(); };
+    return () => {
+      window.removeEventListener('hashchange', updatePage);
+      pageTransition.current?.skipTransition();
+    };
   }, []);
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
     document.title = page === 'information' ? `${informationPages[route.documentId].title} — PROONS` : page === 'products' ? `${route.view === 'detail' ? collections.find(product=>product.id===route.productId).label : {index:'Products',collection:'Vol. 1',custom:'Custom Made'}[route.view]} — PROONS` : ({about:'About — PROONS',media:'Media — PROONS',faq:'FAQs — PROONS'}[page] || 'PROONS');
-    if (!document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const animation = document.querySelector('.site').animate([{opacity:0},{opacity:1}], {duration:300,easing:'ease-out'});
-      return () => animation.cancel();
+    const changed = previousRoute.current !== route;
+    previousRoute.current = route;
+    if (changed && !document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const content = document.querySelector('.site > main, .landing-content');
+      const animation = content?.animate([
+        {opacity:0,transform:'translateY(5px)'},
+        {opacity:1,transform:'none'},
+      ], {duration:280,easing:'cubic-bezier(.22,1,.36,1)'});
+      return () => animation?.cancel();
     }
   }, [page, route.view, route.productId, route.documentId]);
   useEffect(() => {
@@ -178,4 +191,5 @@ function App() {
     {selectedClient && <ClientPanel client={selectedClient} onClose={close}/>}
   </>;
 }
+if (document.documentElement.dataset.intro !== 'loading') document.getElementById('boot-loader')?.remove();
 createRoot(document.getElementById('root')).render(<App/>);
