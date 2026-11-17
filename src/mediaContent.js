@@ -36,4 +36,5 @@ export const mediaClients = [
   { id: 'brookland-coffee', name: 'BROOKLAND COFFEE' },
   { id: 'supagetti', name: 'SUPAGETTI' },
   { id: 'koufuku', name: 'KOUFUKU' },
+  { id: 'the-5th-bell', name: 'THE 5TH BELL' },
 ];

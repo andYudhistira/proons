@@ -30,6 +30,9 @@ Folder per brand:
 - `clients/brookland-coffee/`
 - `clients/supagetti/`
 - `clients/koufuku/`
+- `clients/the-5th-bell/`
+
+Untuk brand baru, tambahkan `id` folder dan nama tampilnya ke `mediaClients` di `src/mediaContent.js`. Foto tambahan untuk brand yang sudah terdaftar tidak perlu edit kode.
 
 Di setiap folder:
 
