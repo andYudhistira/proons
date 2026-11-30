@@ -1,10 +1,12 @@
 /* Landing page — client draft, page 4. */
-.site.home-site{position:relative;height:100vh;height:var(--home-viewport-height,100dvh);min-height:0}
+.site.home-site{position:relative;height:100vh;height:100lvh;min-height:var(--home-viewport-height,100dvh);--home-toolbar-overlap:max(0px,calc(100% - var(--home-viewport-height,100dvh)))}
 .home-site>.landing-content{position:absolute;inset:0}
 .home-site .gallery-shell{position:absolute;inset:0}
 .home-site .gallery-shell .gallery{position:absolute;inset:0}
-.home-site .landing-controls{position:absolute;inset:auto 0 0;background:transparent}
-.home-site .zoom-controls{bottom:calc(var(--landing-controls-height,80px) + 16px)}
+.home-site .landing-controls{position:absolute;inset:auto 0 var(--home-toolbar-overlap);background:transparent}
+.home-site .zoom-controls{bottom:calc(var(--home-toolbar-overlap) + var(--landing-controls-height,80px) + 16px)}
+/* Safari composites content beneath its translucent toolbar, beyond visualViewport. */
+html.home-at-top .site-footer-shell{opacity:0;pointer-events:none}
 .home-site>.landing-header{position:absolute;inset:0 0 auto;z-index:8;background:transparent;pointer-events:none}
 .home-site>.landing-header button,.home-site>.landing-header .header-search{pointer-events:auto}
 .landing-header {

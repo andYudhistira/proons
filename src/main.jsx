@@ -115,19 +115,24 @@ function App() {
     if (page !== 'home') return;
     const home = document.querySelector('.home-site');
     const viewport = window.visualViewport;
+    const updateFooter = () => document.documentElement.classList.toggle('home-at-top', window.scrollY <= 1);
     const measure = () => {
       // Safari's visual viewport excludes its expanding/collapsing toolbars.
       if (viewport && Math.abs(viewport.scale - 1) > .01) return;
       home.style.setProperty('--home-viewport-height', `${Math.ceil(viewport?.height || innerHeight)}px`);
+      updateFooter();
     };
     measure();
     viewport?.addEventListener('resize', measure);
     window.addEventListener('resize', measure);
     window.addEventListener('pageshow', measure);
+    window.addEventListener('scroll', updateFooter, { passive: true });
     return () => {
       viewport?.removeEventListener('resize', measure);
       window.removeEventListener('resize', measure);
       window.removeEventListener('pageshow', measure);
+      window.removeEventListener('scroll', updateFooter);
+      document.documentElement.classList.remove('home-at-top');
     };
   }, [page]);
   useEffect(() => {
