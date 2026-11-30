@@ -1,5 +1,8 @@
 /* Landing page — client draft, page 4. */
-.home-site{position:relative}
+.site.home-site{position:relative;height:100svh;height:100dvh;min-height:0}
+.home-site>.landing-content{position:relative}
+.home-site .landing-controls{position:absolute;inset:auto 0 0;background:transparent}
+.home-site .zoom-controls{bottom:calc(var(--landing-controls-height,80px) + 16px)}
 .home-site>.landing-header{position:absolute;inset:0 0 auto;z-index:8;background:transparent;pointer-events:none}
 .home-site>.landing-header button,.home-site>.landing-header .header-search{pointer-events:auto}
 .landing-header {

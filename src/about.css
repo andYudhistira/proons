@@ -112,6 +112,8 @@ html.about-scroll-mode{scroll-snap-type:y proximity;scroll-padding-top:var(--abo
 .about-statement{padding:40px 9%;grid-template-columns:minmax(0,1fr) minmax(160px,22%);gap:8%}
 .about-statement>img{height:min(40svh,320px)}
 .about-story{padding:clamp(24px,4svh,48px) 9%;gap:8%;align-items:stretch}
+/* Longer story copy must grow its section instead of spilling into the features. */
+.about-page>.about-story{height:auto;min-height:var(--about-screen-height);padding-bottom:clamp(48px,7svh,88px)}
 .about-story-left,.about-story-right{min-height:0;display:flex;flex-direction:column;gap:clamp(16px,3svh,32px)}
 .about-story-copy{flex-shrink:0}
 .about-story-copy h2{margin-bottom:18px}
@@ -140,7 +142,7 @@ html.about-scroll-mode{scroll-snap-type:y proximity;scroll-padding-top:var(--abo
  .about-hero-caption{min-height:100px;padding:15px 0;gap:10px}
  .about-statement{padding:24px 7%;grid-template-columns:1fr 85px;gap:20px}
  .about-statement>img{height:150px}
- .about-page>.about-story{height:auto;min-height:var(--about-screen-height);padding:20px 7%;grid-template-columns:1fr;grid-template-rows:auto auto;gap:20px}
+ .about-page>.about-story{padding:20px 7% 48px;grid-template-columns:1fr;grid-template-rows:auto auto;gap:20px}
  .about-story-left{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
  .about-story-left>.about-photo{width:100%;height:100%;min-height:0;aspect-ratio:auto}
  .about-story-right{gap:16px}

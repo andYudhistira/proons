@@ -4,7 +4,7 @@ JPG, JPEG, PNG, WebP, dan AVIF didukung. Pakai satu ekstensi untuk setiap nama. 
 
 ## Artikel event (draft halaman 13)
 
-Event terdaftar: `proons-on-the-table` dan `proons-at-aira`. Untuk menambahkan event berikutnya, buat entry baru di array `mediaUpdates` pada `src/mediaContent.js` dengan `id` unik, judul, metadata/deskripsi yang sudah disetujui, dan tiga slot cover. Buat folder dengan `id` yang sama di `events/`. Tahun, kategori, dan deskripsi yang kosong tidak ditampilkan.
+Event terdaftar: `proons-on-the-table`, `proons-at-aira`, dan `katak-beradik`. Untuk menambahkan event berikutnya, buat entry baru di array `mediaUpdates` pada `src/mediaContent.js` dengan `id` unik, judul, metadata/deskripsi yang sudah disetujui, dan tiga slot cover. Buat folder dengan `id` yang sama di `events/`. Tahun, kategori, dan deskripsi yang kosong tidak ditampilkan. Gunakan `**nama**` pada paragraf untuk penekanan nama dalam deskripsi.
 
 Folder: `events/proons-on-the-table/`
 
@@ -15,6 +15,8 @@ Folder: `events/proons-on-the-table/`
 Nama boleh memakai ekstensi lain yang didukung. Artikel dan metadata di `src/mediaContent.js`. Tidak ada form langganan email pada fase ini.
 
 Untuk PROONS AT AIRA, gunakan susunan nama yang sama di `events/proons-at-aira/`. Lihat README pada folder event tersebut.
+
+Untuk Katak Beradik, tambahkan foto ke `events/katak-beradik/` dengan susunan nama yang sama. Placeholder tetap tampil sampai foto diisi.
 
 ### Foto tambahan per event
 

@@ -24,7 +24,8 @@
 .event-kitchen .media-placeholder>span:nth-child(2){font-size:clamp(16px,1.8vw,26px)}
 .media-update-description{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,2.2fr) minmax(0,.65fr);gap:22px;max-width:1900px;margin:24px auto 0}
 .media-update-copy{grid-column:2/4;min-width:0;max-width:900px;font-size:clamp(14px,1.25vw,18px);font-weight:300;line-height:1.6;overflow-wrap:anywhere}
-.media-update-copy p+p{margin-top:6px}
+.media-update-copy p+p{margin-top:14px}
+.media-update-copy strong{font-weight:500}
 .media-next{position:static;display:flex;gap:25px;align-items:center;width:max-content;max-width:100%;font-size:11px;line-height:1.5;margin:40px auto 0;padding:10px 0;border-bottom:1px solid var(--brand-line)}
 .media-next:hover{color:var(--brand-red)}
 .event-gallery{width:100%;max-width:1900px;margin-inline:auto}
@@ -71,6 +72,13 @@
 .client-panel-content{padding:28px 35px 40px}
 .client-panel-top{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:9px;letter-spacing:1.4px}
 .client-panel-content h2{font:400 clamp(28px,4vw,44px)/1.2 'Barrio',sans-serif;color:var(--brand-red);margin:30px 0}
+.client-project-details{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr) minmax(0,1.5fr) minmax(0,.8fr);gap:24px 28px;margin:0 0 32px;padding-bottom:28px;border-bottom:1px solid var(--brand-line);font-family:var(--font-body)}
+.client-project-details>div{min-width:0}
+.client-project-details dt{margin-bottom:6px;color:var(--brand-muted);font-family:var(--font-secondary);font-weight:var(--weight-secondary);font-size:.875rem;line-height:1.5}
+.client-project-details dd{margin:0;font-size:1rem;line-height:1.6;overflow-wrap:anywhere}
+.client-project-finishing{grid-column:1/-1}
+.client-project-finishing ul{margin:0;padding-left:1.2em;list-style:disc}
+.client-project-finishing li+li{margin-top:4px}
 .client-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}
 .client-photo-grid .media-photo.is-placeholder{aspect-ratio:4/5}
 .client-photo-grid .media-photo.has-photo{background:transparent}
@@ -91,7 +99,7 @@
  .event-kitchen .media-placeholder>span:nth-child(2){font-size:20px}
  .media-update-description{display:block;margin-top:24px}
  .media-update-copy{font-size:14px;line-height:1.6}
- .media-update-copy p+p{margin-top:8px}
+ .media-update-copy p+p{margin-top:12px}
  .media-next{margin-top:26px;font-size:10px}
  .media-clients{padding:45px 0 30px;min-height:0;scroll-margin-top:100px}
  .media-clients-heading{margin-bottom:26px}
@@ -109,5 +117,6 @@
  .client-dialog{width:100%;max-width:none;height:100svh;max-height:100svh}
  .client-panel-content{padding:20px 6% 35px}
  .client-panel-content h2{margin:26px 0}
+ .client-project-details{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 18px;margin-bottom:26px;padding-bottom:24px}
  .client-photo-grid{grid-template-columns:1fr;gap:20px}
 }

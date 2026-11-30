@@ -12,7 +12,7 @@ export default function loadingScreen() {
           readFile(new URL('../src/assets/loading-mark.svg', import.meta.url), 'utf8'),
         ]);
         return html.replace('<!--proons-loader-head-->', `<style id="loading-styles">${styles}</style>
-<script>document.documentElement.dataset.intro = matchMedia('(max-width: 768px), (hover: none) and (pointer: coarse)').matches ? 'skip' : 'loading';</script>`)
+<script>document.documentElement.dataset.intro = 'loading';</script>`)
           .replace('<!--proons-loader-mark-->', mark);
       },
     },

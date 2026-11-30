@@ -98,7 +98,7 @@ Shipping Policy (`#/shipping-policy`), Terms & Conditions (`#/terms-and-conditio
 
 Shipping Policy, Terms & Conditions, and Proons Partner Benefits open labelled Coming soon panels until approved content is supplied. No policy text has been invented. The shared footer and page are inert while a modal is open; closing restores the triggering footer link focus. The original tiny copyright footers were consolidated into this component.
 
-The landing page still occupies one initial viewport; the footer follows it below the fold. More ↓ in the gallery controls scrolls to the footer without using the gallery's zoom gesture. Footer navigation, logo, and Back to top keep all pages reachable. About retains its four full-screen sections, followed by the shared footer.
+The landing page fills the visible viewport using `100dvh` (with a `100svh` fallback); the footer follows it below the fold. Gallery photos continue behind both the transparent header and the bottom hints, More, and contact controls. Bottom controls are positioned over the canvas; their measured height keeps zoom controls above them, including when text wraps or the viewport changes. More ↓ in the gallery controls scrolls to the footer without using the gallery's zoom gesture. Footer navigation, logo, and Back to top keep all pages reachable. About retains its four full-screen sections, followed by the shared footer.
 
 ### WhatsApp orders
 
@@ -128,9 +128,9 @@ The Vol. 1 listing prefers `public/products/vol-1/{color-id}/cover.jpg` for each
 
 ### Swirl loading screen
 
-`scripts/loading-screen.mjs` inlines the loading markup and `src/loading.css` into the initial HTML. A synchronous head script chooses desktop versus mobile before the first paint. Desktop immediately shows the brand-red overlay, with white Group 3 strokes drawing via native CSS while the application downloads. `src/assets/loading-mark.svg` contains the same smoothed, tangent-continuous paths derived from `loadingSwirls` and `smoothLoadingStroke`; no original asset is changed. Each swirl remains one continuous stroke, with the same final drawing and no logo replacement. Total drawing time is 3.2 seconds.
+`scripts/loading-screen.mjs` inlines the loading markup and `src/loading.css` into the initial HTML. A synchronous head script activates the intro on both desktop and mobile before the first paint. The page immediately shows the brand-red overlay, with white Group 3 strokes drawing via native CSS while the application downloads. `src/assets/loading-mark.svg` contains the same smoothed, tangent-continuous paths derived from `loadingSwirls` and `smoothLoadingStroke`; no original asset is changed. Each swirl remains one continuous stroke, with the same final drawing and no logo replacement. Total drawing time is 3.2 seconds.
 
-`LoadingScreen.jsx` adopts the existing HTML overlay rather than creating a later overlay or restarting its animation. It waits for the drawing and initial viewport assets, then fades it out and unlocks the app. Asset readiness retains a six-second deadline. Reduced motion shows the complete mark immediately. Mobile/touch devices skip the intro entirely, including the animation module and interaction lock. Internal navigation never replays it.
+`LoadingScreen.jsx` adopts the existing HTML overlay rather than creating a later overlay or restarting its animation. It waits for the drawing and initial viewport assets, then fades it out and unlocks the app. Asset readiness retains a six-second deadline. Reduced motion shows the complete mark immediately. Mobile/touch devices use the same initial-HTML drawing and dismiss it once the drawing and initial assets are ready. Internal navigation never replays it.
 
 ### Image delivery
 

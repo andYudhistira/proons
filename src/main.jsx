@@ -102,6 +102,15 @@ function App() {
       return () => animation?.cancel();
     }
   }, [page, route.view, route.productId, route.documentId]);
+  useLayoutEffect(() => {
+    const controls = document.querySelector('.home-site .landing-controls');
+    if (!controls) return;
+    const measure = () => controls.parentElement.style.setProperty('--landing-controls-height', `${controls.getBoundingClientRect().height}px`);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(controls);
+    return () => observer.disconnect();
+  }, [page]);
   useEffect(() => {
     if (!modal && !loading) return;
     const previous = document.body.style.overflow;
