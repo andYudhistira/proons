@@ -111,12 +111,37 @@ function App() {
     observer.observe(controls);
     return () => observer.disconnect();
   }, [page]);
+  useLayoutEffect(() => {
+    if (page !== 'home') return;
+    const home = document.querySelector('.home-site');
+    const viewport = window.visualViewport;
+    const measure = () => {
+      // Safari's visual viewport excludes its expanding/collapsing toolbars.
+      if (viewport && Math.abs(viewport.scale - 1) > .01) return;
+      home.style.setProperty('--home-viewport-height', `${Math.ceil(viewport?.height || innerHeight)}px`);
+    };
+    measure();
+    viewport?.addEventListener('resize', measure);
+    window.addEventListener('resize', measure);
+    window.addEventListener('pageshow', measure);
+    return () => {
+      viewport?.removeEventListener('resize', measure);
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('pageshow', measure);
+    };
+  }, [page]);
   useEffect(() => {
     if (!modal && !loading) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = previous; };
   }, [modal, loading]);
+  useEffect(() => {
+    if (loading || page !== 'home') return;
+    // Reset after the intro releases body overflow; Safari can restore old scroll here.
+    const frame = requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    return () => cancelAnimationFrame(frame);
+  }, [loading, page]);
 
   const close = useCallback(() => {
     // Remove inert before returning keyboard focus after the exit animation.
