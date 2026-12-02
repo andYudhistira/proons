@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useState, useMemo, useRef, useCallback, useEffect, useLayoutEffect } from 'react';
 import { flushSync } from 'react-dom';
+import { Analytics } from '@vercel/analytics/react';
 import Header from './components/Header';
 import SiteFooter from './components/SiteFooter';
 import AboutPage from './components/AboutPage';
@@ -180,6 +181,7 @@ export default function App({ initialPath = "/" }) {
   };
 
   return <>
+    <Analytics/>
     <div className={`site ${page}-site`} inert={modal || loading ? true : undefined} aria-busy={loading || undefined}>
       <Header page={page} query={query} onQueryChange={setQuery} onAbout={openAbout} onProducts={openProducts} onHome={resetGallery} onMedia={openMedia} onContact={openContact}/>
       {page === 'home' && <div className="landing-content">
