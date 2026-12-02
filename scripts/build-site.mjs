@@ -21,7 +21,10 @@ for (const pathname of [...routePaths, '/404']) {
   await writeFile(file, renderDocument(template, pathname).html);
 }
 await mkdir('dist/og', { recursive: true });
-await writeFile('dist/og/proons.jpg', await shareImage());
+const previewImage = await shareImage();
+await writeFile('dist/og/proons-logo.jpg', previewImage);
+// Existing shared pages may still request the previous image URL.
+await writeFile('dist/og/proons.jpg', previewImage);
 await writeFile('dist/sitemap.xml', sitemapXml());
 await writeFile('dist/robots.txt', robotsTxt());
 console.log(`[prerender] Generated ${routePaths.length} pages, a 404 page, social preview, sitemap and robots.txt.`);

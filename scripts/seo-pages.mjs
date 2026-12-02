@@ -24,7 +24,7 @@ export default function seoPages() {
         try {
           if (pathname === '/robots.txt') return send(response, robotsTxt(), 'text/plain; charset=utf-8');
           if (pathname === '/sitemap.xml') return send(response, sitemapXml(), 'application/xml; charset=utf-8');
-          if (pathname === '/og/proons.jpg') {
+          if (pathname === '/og/proons-logo.jpg' || pathname === '/og/proons.jpg') {
             image ||= shareImage();
             return send(response, await image, 'image/jpeg');
           }

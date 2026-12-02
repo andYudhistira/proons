@@ -17,6 +17,6 @@ test('All routes contain rendered page content and share metadata without JavaSc
  const notFound=await readFile('dist/404.html','utf8');assert.ok(notFound.includes('noindex,follow'));assert.ok(notFound.includes('Page not found'));
 });
 test('Share preview is a real 1200×630 JPEG and search files exist',async()=>{
- const image=await sharp('dist/og/proons.jpg').metadata();assert.equal(image.width,1200);assert.equal(image.height,630);assert.equal(image.format,'jpeg');
+ const image=await sharp('dist/og/proons-logo.jpg').metadata();assert.equal(image.width,1200);assert.equal(image.height,630);assert.equal(image.format,'jpeg');
  assert.ok((await readFile('dist/robots.txt','utf8')).includes('https://www.proons-on.com/sitemap.xml'));assert.ok((await readFile('dist/sitemap.xml','utf8')).includes('<urlset'));
 });

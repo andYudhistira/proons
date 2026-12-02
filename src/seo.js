@@ -26,8 +26,8 @@ export function pageMetadata(path) {
     title,
     description: product ? `${product.label} full apron from PROONS Vol. 1. Explore product photos, apron details, size guide and care instructions. ${product.price}.` : descriptions[pathname] || 'The requested PROONS page could not be found. Explore our apron collections and custom workwear.',
     canonical: known ? new URL(pathname, siteUrl).href : null,
-    image: `${siteUrl}/og/proons.jpg`,
-    imageAlt: 'PROONS with Pomegranate, Sage Berry and Truffle aprons',
+    image: `${siteUrl}/og/proons-logo.jpg`,
+    imageAlt: 'PROONS logo in red on a white background',
     noindex: !known,
   };
 }
