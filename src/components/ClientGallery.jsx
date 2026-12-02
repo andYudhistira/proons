@@ -5,7 +5,7 @@ import { InertiaPlugin } from 'gsap/InertiaPlugin';
 import { mediaClients } from '../mediaContent';
 import { clientCover } from '../mediaAssets';
 import MediaPhoto from './MediaPhoto';
-gsap.registerPlugin(Draggable, InertiaPlugin);
+if (typeof window !== 'undefined') gsap.registerPlugin(Draggable, InertiaPlugin);
 
 // A scroll-driven wall of independent vertical columns, inspired by the supplied Works reference.
 export default function ClientGallery({ disabled, onOpen }) {
@@ -76,7 +76,7 @@ export default function ClientGallery({ disabled, onOpen }) {
       {[0,1,2].map(col=><div className="client-column" key={col}>{mediaClients.map((_,row)=>{
         const client=mediaClients[(row+col)%mediaClients.length];
         return <button className="client-card" key={client.id} tabIndex={col===0?0:-1} aria-hidden={col!==0||undefined} aria-label={`View ${client.name} portfolio`} onFocus={e=>{if(col===0&&e.currentTarget.matches(':focus-visible')&&!e.currentTarget.dataset.restoring)api.current?.focus(row);}} onClick={e=>{if(e.detail===0||!blocked.current)onOpen(client,e.currentTarget);}}>
-          <MediaPhoto photo={clientCover(client)} sizes="33vw"/>
+          <MediaPhoto photo={clientCover(client)} sizes="(max-width: 650px) 100vw, 33vw"/>
           <span className="client-caption">{client.name}</span>
           <span className="client-view" aria-hidden="true">View ↗</span>
         </button>;

@@ -58,7 +58,7 @@ export const mediaClients = [
   {
     id: 'brookland-coffee', name: 'BROOKLAND COFFEE', brand: 'Brookland Coffee', year: '2026',
     apronStyle: 'Full apron', fabric: '#14 Navy & Navy stripe', strap: 'Orange',
-    finishingTouches: ['Brookland’s enamel pin', 'Text — screen printing'],
+    finishingTouches: ['Brookland’s enamel pin', 'Screen printing'],
   },
   {
     id: 'supagetti', name: 'SUPAGETTI', brand: 'Supagetti', year: '2026',

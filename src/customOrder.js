@@ -10,7 +10,7 @@ export const customColorSwatches = Array.from({ length: 24 }, (_, index) => {
 export const customOptions = {
   style: ['Full apron', 'Waist apron', 'A different design', 'Help me choose'],
   fabric: ['Fabric Combination', 'Polyester blend', 'Another fabric', 'Help me choose'],
-  colors: ['Truffle', 'Sage Berry', 'Pomegranate', ...customColorSwatches.map(swatch => swatch.label), 'A custom palette', 'Help me choose'],
+  colors: [...customColorSwatches.map(swatch => swatch.label), 'A custom palette', 'Help me choose'],
   branding: ['Embroidery', 'Screen printing', 'Enamel detail', 'No branding', 'Help me choose'],
 };
 export const createCustomDraft = () => ({
@@ -23,7 +23,19 @@ export function toggleCustomChoice(values, value, exclusive = ['Help me choose',
   return exclusive.includes(value) ? [value] : [...values.filter(item => !exclusive.includes(item)), value];
 }
 
-export function validateCustomStep(step, draft) {
+export function deliveryDateToday(now = new Date()) {
+  const parts = new Intl.DateTimeFormat('en', { timeZone: 'Asia/Jakarta', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(now);
+  const part = type => parts.find(part => part.type === type).value;
+  return `${part('year')}-${part('month')}-${part('day')}`;
+}
+
+export function validDeliveryDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
+export function validateCustomStep(step, draft, today = deliveryDateToday()) {
   const errors = {};
   if (step === 0) {
     if (!customOptions.style.includes(draft.style)) errors.style = 'Please choose an apron style.';
@@ -36,6 +48,8 @@ export function validateCustomStep(step, draft) {
     if (!draft.branding.length) errors.branding = 'Please choose a branding preference.';
   }
   if (step === 2) {
+    if (draft.date && !validDeliveryDate(draft.date)) errors.date = 'Please enter a valid delivery date.';
+    else if (draft.date && draft.date < today) errors.date = 'Please choose today or a future delivery date.';
     if (!/^\d+$/.test(draft.quantity) || !Number.isSafeInteger(Number(draft.quantity)) || Number(draft.quantity) < minimumCustomQuantity) {
       errors.quantity = `Please enter a whole number of ${minimumCustomQuantity} or more.`;
     }

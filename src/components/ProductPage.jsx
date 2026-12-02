@@ -20,7 +20,7 @@ export default function ProductPage({ productId, onVariant }) {
         <div className="product-thumbnails" role="group" aria-label={`${product.label} product photos`}>{photos.map((photo,index)=><button key={photo.slot} className={index===activePhoto?'is-active':''} aria-pressed={index===activePhoto} aria-label={`View ${product.label} photo ${index+1}`} onClick={()=>setActivePhoto(index)}><ProductPhoto photo={photo} label={product.label} sizes="90px" loading="lazy"/></button>)}</div>
       </div>
       <section className="product-info" aria-label="Product information">
-        <nav className="product-breadcrumb" aria-label="Breadcrumb"><a href="#/products">Products</a><span aria-hidden="true">/</span><a href="#/products/vol-1">Vol. 1</a><span aria-hidden="true">/</span><span>{product.label}</span></nav>
+        <nav className="product-breadcrumb" aria-label="Breadcrumb"><a href="/products">Products</a><span aria-hidden="true">/</span><a href="/products/vol-1">Vol. 1</a><span aria-hidden="true">/</span><span>{product.label}</span></nav>
         <p className="product-edition">{product.edition}</p>
         <h1 id="product-heading" ref={heading} tabIndex={-1}>{product.label}</h1>
         <p className="product-price">{product.price}</p>

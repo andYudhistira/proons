@@ -1,4 +1,5 @@
 // Official PROONS channels supplied by the client.
+export const siteUrl = 'https://www.proons-on.com';
 export const instagramHandle = '@proons__';
 export const contact = {
   whatsapp: '+6285101159427',

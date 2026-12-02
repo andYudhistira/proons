@@ -116,6 +116,7 @@ export default function imageOptimizer() {
       });
     },
     async generateBundle() {
+      if (config.build.ssr) return;
       const emitted = new Set();
       for (const image of Object.values(images.manifest)) for (const variant of image.variants) {
         if (emitted.has(variant.file)) continue;
@@ -124,6 +125,7 @@ export default function imageOptimizer() {
       }
     },
     async writeBundle() {
+      if (config.build.ssr) return;
       // Ship only derivatives for photo collections; asset originals remain for icons/CSS.
       for (const url of Object.keys(images.manifest)) {
         if (/^\/(about|media|products)\//.test(url)) await rm(path.join(config.root, config.build.outDir, url.slice(1)), { force: true });

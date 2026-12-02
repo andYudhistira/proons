@@ -51,9 +51,9 @@ export default function EventGallery({ event, priority = false }) {
       if (event.key in moves) { event.preventDefault(); go(moves[event.key]); }
     }}>
       <div className="event-gallery-slide media-event-layout" role="group" aria-roledescription="slide" aria-label={`Cover, 1 of ${count}`} aria-hidden={active !== 0 || undefined}>
-        <MediaPhoto className="event-poster" photo={event.photos[0]} sizes="(max-width: 650px) 24vw, 20vw" loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined}/>
+        <MediaPhoto className="event-poster" photo={event.photos[0]} sizes="(max-width: 650px) 44vw, 20vw" loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined}/>
         <MediaPhoto className="event-venue" photo={event.photos[1]} sizes="(max-width: 650px) 62vw, 52vw" loading={priority ? 'eager' : 'lazy'}/>
-        <MediaPhoto className="event-kitchen" photo={event.photos[2]} sizes="(max-width: 650px) 90vw, 16vw"/>
+        <MediaPhoto className="event-kitchen" photo={event.photos[2]} sizes="(max-width: 650px) 44vw, 20vw"/>
       </div>
       {photos.map((photo,index) => <div className="event-gallery-slide" key={photo.slot} role="group" aria-roledescription="slide" aria-label={`Photo ${index+1}, ${index+2} of ${count}`} aria-hidden={active !== index+1 || undefined}>
         <MediaPhoto photo={photo} className="event-gallery-photo" sizes="90vw" loading="lazy"/>

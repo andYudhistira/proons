@@ -1,7 +1,8 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { customColorSwatches, customOptions, customSteps, customOrderSummary, customOrderUrl, minimumCustomQuantity, toggleCustomChoice, validateCustomStep } from '../customOrder';
+import { customColorSwatches, customOptions, customSteps, customOrderSummary, customOrderUrl, minimumCustomQuantity, deliveryDateToday, toggleCustomChoice, validateCustomStep } from '../customOrder';
 import { collections } from '../materials';
 import ResponsiveImage from './ResponsiveImage';
+import { navigate } from '../routes';
 
 function Choices({ name, label, hint, note, options, value, onChange, multiple = false, error, swatches = [] }) {
   const swatchesByLabel = new Map(swatches.map(swatch => [swatch.label, swatch]));
@@ -29,6 +30,13 @@ function Choices({ name, label, hint, note, options, value, onChange, multiple =
 
 export default function CustomMadePage({ draft, setDraft, step, setStep }) {
   const [errors, setErrors] = useState({});
+  const [minimumDate, setMinimumDate] = useState('');
+  useEffect(() => {
+    const update = () => setMinimumDate(deliveryDateToday());
+    update();
+    const timer = setInterval(update, 60000);
+    return () => clearInterval(timer);
+  }, []);
   const panel = useRef(null), title = useRef(null), firstRender = useRef(true), focusError = useRef(false);
   const change = (key, value) => {
     setDraft(current => ({ ...current, [key]: value }));
@@ -61,11 +69,18 @@ export default function CustomMadePage({ draft, setDraft, step, setStep }) {
     })}
     {errors[name] && <p className="custom-field-error" id={`${name}-error`}>{errors[name]}</p>}
   </div>;
+  const checkHandoff = event => {
+    const invalid = [0, 1, 2, 3].find(index => Object.keys(validateCustomStep(index, draft)).length);
+    if (invalid === undefined) return;
+    event.preventDefault();
+    go(invalid);
+    setErrors(validateCustomStep(invalid, draft));
+  };
   const allValid = [0, 1, 2, 3].every(index => !Object.keys(validateCustomStep(index, draft)).length);
   return <main className="custom-made-page" lang="en" aria-labelledby="custom-heading">
-    <nav className="product-breadcrumb" aria-label="Breadcrumb"><a href="#/products">Products</a><span aria-hidden="true">/</span><span>Custom Made</span></nav>
+    <nav className="product-breadcrumb" aria-label="Breadcrumb"><a href="/products">Products</a><span aria-hidden="true">/</span><span>Custom Made</span></nav>
     <div className="custom-layout">
-      <aside className="custom-intro"><h1 id="custom-heading">Custom Made</h1><p>Let’s make an apron that feels like you.</p><p className="custom-intro-note">Share your preferences. We’ll help confirm the materials, colors, and details together.</p><span className="custom-minimum">Custom orders from {minimumCustomQuantity} pcs</span><ResponsiveImage src="/assets/SUPERGRAPHIC-BALLOON-WHISK.png" sizes="180px" alt="" aria-hidden="true"/></aside>
+      <aside className="custom-intro"><h1 id="custom-heading">Custom Made</h1><p>Let’s make an apron that feels like you.</p><p className="custom-intro-note">Share your preferences. We’ll help confirm the materials, colors, and details together.</p><span className="custom-minimum">Custom orders from {minimumCustomQuantity} pcs</span></aside>
       <section className="custom-panel" ref={panel} aria-labelledby="custom-step-title">
         <ol className="custom-step-list" aria-label="Your custom brief">{customSteps.map((label, index) => <li key={label}><button type="button" disabled={index > step} aria-current={index === step ? 'step' : undefined} onClick={() => go(index)}><span>{String(index + 1).padStart(2, '0')}</span><span>{label}</span></button></li>)}</ol>
         <div className="custom-progress" role="progressbar" aria-label="Custom brief progress" aria-valuemin={1} aria-valuemax={5} aria-valuenow={step + 1} aria-valuetext={`Step ${step + 1} of 5: ${customSteps[step]}`}><span style={{ width: `${(step + 1) * 20}%` }}/></div>
@@ -85,7 +100,7 @@ export default function CustomMadePage({ draft, setDraft, step, setStep }) {
           </>}
           {step === 2 && <>
             {field('quantity', 'How many aprons?', { type: 'number', inputMode: 'numeric', min: minimumCustomQuantity, step: 1, hint: `Custom orders start at ${minimumCustomQuantity} pieces.` })}
-            {field('date', 'Preferred delivery date', { type: 'date', optional: true, hint: 'Leave blank if you’re flexible. We’ll confirm the timeline with your quote.' })}
+            {field('date', 'Preferred delivery date', { type: 'date', min: minimumDate || undefined, onFocus: () => setMinimumDate(deliveryDateToday()), optional: true, hint: 'Leave blank if you’re flexible. We’ll confirm the timeline with your quote.' })}
             {field('notes', 'Anything else we should know?', { optional: true, multiline: true, rows: 5, placeholder: 'Tell us about your team, project, sizing, or design references.' })}
           </>}
           {step === 3 && <>
@@ -96,12 +111,12 @@ export default function CustomMadePage({ draft, setDraft, step, setStep }) {
             {field('city', 'Delivery city', { autoComplete: 'address-level2', maxLength: 100 })}
             <p className="custom-handoff-note">You’ll review your brief before opening WhatsApp. We’ll use these details to discuss your custom order.</p>
           </>}
-          <div className="custom-actions"><button className="custom-back" type="button" onClick={() => step ? go(step - 1) : (location.hash = '/products')}>← {step ? 'Back' : 'Products'}</button><button className="custom-next" type="submit">{step === 3 ? 'Review my brief' : 'Continue'} <span aria-hidden="true">→</span></button></div>
+          <div className="custom-actions"><button className="custom-back" type="button" onClick={() => step ? go(step - 1) : navigate('/products')}>← {step ? 'Back' : 'Products'}</button><button className="custom-next" type="submit">{step === 3 ? 'Review my brief' : 'Continue'} <span aria-hidden="true">→</span></button></div>
         </form> : <>
           <p className="custom-review-intro">Looking good? Send this brief to PROONS and let’s work out the details together.</p>
           <div className="custom-review">{customOrderSummary(draft).map(section => <section key={section.title}><div className="custom-review-heading"><h3>{section.title}</h3><button onClick={() => go(section.step)} aria-label={`Edit ${section.title.toLowerCase()}`}>Edit ↗</button></div><dl>{section.rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></section>)}</div>
           <p className="custom-handoff-note">This is a consultation request. Available options, pricing, and the production timeline will be confirmed with PROONS. WhatsApp opens with your brief ready to send.</p>
-          <div className="custom-actions"><button className="custom-back" onClick={() => go(3)}>← Back</button>{allValid ? <a className="custom-next" href={customOrderUrl(draft)} target="_blank" rel="noopener noreferrer">Continue to WhatsApp <span aria-hidden="true">↗</span></a> : <button className="custom-next" onClick={() => go([0, 1, 2, 3].find(index => Object.keys(validateCustomStep(index, draft)).length))}>Complete your brief →</button>}</div>
+          <div className="custom-actions"><button className="custom-back" onClick={() => go(3)}>← Back</button>{allValid ? <a className="custom-next" href={customOrderUrl(draft)} onClick={checkHandoff} target="_blank" rel="noopener noreferrer">Continue to WhatsApp <span aria-hidden="true">↗</span></a> : <button className="custom-next" onClick={() => go([0, 1, 2, 3].find(index => Object.keys(validateCustomStep(index, draft)).length))}>Complete your brief →</button>}</div>
         </>}
       </section>
     </div>

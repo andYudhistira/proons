@@ -2,6 +2,10 @@
 
 JPG, JPEG, PNG, WebP, dan AVIF didukung. Pakai satu ekstensi untuk setiap nama. Tidak perlu edit kode untuk menambah foto. Restart `npm run dev` jika drive eksternal tidak mendeteksi file baru; produksi perlu build ulang.
 
+## Video hero
+
+`hero/hero.mp4` adalah video yang sebelumnya menjadi hero About, sekarang tampil paling atas di halaman Media. Ukuran hero mengikuti About, dengan caption “Event” dan tombol panah turun ke artikel event. `hero/hero-poster.jpg` adalah gambar pembukanya dan otomatis dioptimalkan menjadi WebP. Video berulang tanpa suara, dengan tombol play/pause. Jika Reduce Motion aktif, tekan play untuk mulai.
+
 ## Artikel event (draft halaman 13)
 
 Event terdaftar: `proons-on-the-table`, `proons-at-aira`, dan `katak-beradik`. Untuk menambahkan event berikutnya, buat entry baru di array `mediaUpdates` pada `src/mediaContent.js` dengan `id` unik, judul, metadata/deskripsi yang sudah disetujui, dan tiga slot cover. Buat folder dengan `id` yang sama di `events/`. Tahun, kategori, dan deskripsi yang kosong tidak ditampilkan. Gunakan `**nama**` pada paragraf untuk penekanan nama dalam deskripsi.

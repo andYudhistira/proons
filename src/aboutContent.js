@@ -1,7 +1,7 @@
 
 // Copy and photo slots follow the client draft, pages 6–11.
 export const aboutContent = {
-  statement: 'Chef Inspired Workwear for All',
+  statement: 'Chef Inspired Workwear for All.',
   introduction: [
     'PROONS believes workwear should never feel like a uniform.',
     'It should move with you, support your craft, and reflect the personality behind the work.'
@@ -9,6 +9,13 @@ export const aboutContent = {
   idea: [
     'Inspired by the culture of professional kitchens, PROONS creates durable, comfortable, and functional workwear for modern makers — from chefs and baristas to florists, ceramic artists, bakers, and anyone who creates with their hands.',
     'Every stitch, pocket, and fabric choice is thoughtfully considered, balancing everyday functionality with effortless style. Because the best workwear isn`t just something you wear to work — it`s something that becomes part of the way you work, create, and express yourself.'
+  ],
+  stores: [
+    {
+      name: 'Milimeter',
+      logo: '/about/MM - Logo Pack-01.png',
+      address: 'Jl. Panglima Polim V No.60, RT.1/RW.7, Melawai, Kec. Kby. Baru, Kota Jakarta Selatan, Daerah Khusus Ibukota Jakarta 12160',
+    },
   ],
 };
 

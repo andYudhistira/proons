@@ -15,7 +15,8 @@
 .empty h1,
 .about-signature h1,
 .about-section-heading h2,
-.media-update-heading h1,
+.media-hero-caption h1,
+.media-update-heading h2,
 .media-clients-heading h2,
 .client-panel-content h2,
 .product-page h1,
@@ -28,7 +29,7 @@
  font-weight:var(--weight-heading);
 }
 /* Secondary headings, navigation, section labels, and feature labels. */
-.primary-nav>button:not(.brand),
+.primary-nav>:is(button,a):not(.brand),
 .primary-nav .nav-contacts,
 .faq-item summary h2,
 .faq-intro p,

@@ -1,6 +1,7 @@
 import React, { useLayoutEffect, useRef } from 'react';
 import AboutPhoto from './AboutPhoto';
 import AboutFeature from './AboutFeature';
+import AboutHeroVideo from './AboutHeroVideo';
 import { aboutContent, aboutPhotos, aboutFeatures } from '../aboutContent';
 import { logo } from '../materials';
 import ResponsiveImage from './ResponsiveImage';
@@ -13,7 +14,7 @@ export default function AboutPage({ onProducts, onContact }) {
   }, []);
   return <main className="about-page" aria-labelledby="about-heading">
     <section className="about-hero" aria-label="About PROONS">
-      <div className="about-hero-photos">{aboutPhotos.hero.map((photo,index) => <AboutPhoto key={photo.slot} photo={photo} sizes="31vw" loading="eager" fetchPriority={index === 0 ? 'high' : undefined}/>)}</div>
+      <AboutHeroVideo/>
       <div className="about-hero-caption">
         <div className="about-signature"><ResponsiveImage src={logo} sizes="110px" alt="PROONS"/><h1 id="about-heading" tabIndex={-1} ref={heading}>ON.</h1></div>
         <button className="about-scroll" onClick={() => {story.current?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});story.current?.focus({preventScroll:true});}}>Our story <span aria-hidden="true">↓</span></button>
@@ -42,6 +43,15 @@ export default function AboutPage({ onProducts, onContact }) {
       <div className="about-section-heading"><h2 id="features-heading">In the details.</h2></div>
       <div className="about-feature-grid">{aboutFeatures.map((photo,index) => <AboutFeature key={photo.slot} photo={photo} index={index}/>)}</div>
       <div className="about-feature-actions" role="group" aria-label="Explore and contact"><button onClick={onProducts}>Explore collections <span aria-hidden="true">↗</span></button><button onClick={e => onContact(e.currentTarget)}>Contact us <span aria-hidden="true">↗</span></button></div>
+    </section>
+    <section className="about-find-us" aria-labelledby="find-us-heading">
+      <h2 id="find-us-heading">Find Us</h2>
+      <div className="about-store-list">
+        {aboutContent.stores.map(store => <article className="about-store" key={store.name}>
+          <h3>{store.logo ? <ResponsiveImage className="about-store-logo" src={store.logo} sizes="(max-width: 650px) 180px, 240px" alt={store.name}/> : store.name}</h3>
+          <address>{store.address}</address>
+        </article>)}
+      </div>
     </section>
   </main>;
 }

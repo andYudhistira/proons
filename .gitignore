@@ -9,3 +9,7 @@ notes/
 
 # Nested GitHub Desktop clone; main project lives here.
 /proons/
+
+# Local video masters; optimized hero videos are included in the website.
+/public/about/hero/Proons - Quirky Video online v4.5 FINAL.mp4
+/public/about/hero/VIDEO HERO.mov

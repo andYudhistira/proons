@@ -2,7 +2,7 @@ export const informationPages = {
   'shipping-policy': {
     title: 'Shipping Policy',
     sections: [
-      { heading: 'Shipping Coverage', body: 'We ship across Indonesia, including Jakarta and other cities.' },
+      { heading: 'Shipping Coverage', body: 'We ship across Indonesia.' },
       { heading: 'Shipping Costs', body: 'Shipping fees are calculated based on your delivery destination and selected courier service. All shipping costs are covered by the customer.' },
       { heading: 'Processing Time', body: 'Ready-to-wear orders are processed after payment confirmation. Custom and pre-order items will be shipped after production is completed.' },
       { heading: 'Order Tracking', body: 'Tracking details will be provided once your order has been shipped.' },
@@ -12,7 +12,7 @@ export const informationPages = {
   'terms-and-conditions': {
     title: 'Terms & Conditions',
     sections: [
-      { heading: 'Order Quantity', body: 'Minimum order quantity (MOQ) applies. Pricing may vary depending on order quantity.' },
+      { heading: 'Order Quantity', body: 'Minimum order quantity (MOQ) 6 pieces. Pricing may vary depending on order quantity.' },
       { heading: 'Pricing', body: 'Prices are based on agreed specifications. Additional customization may incur extra charges.' },
       { heading: 'Customization', body: 'Production begins after final design and specification approval. Changes after approval may affect cost and lead time.' },
       { heading: 'Payment', body: 'A 60% down payment is required to confirm the order. The remaining balance must be settled before delivery.' },

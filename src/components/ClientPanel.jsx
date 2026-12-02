@@ -9,7 +9,7 @@ export default function ClientPanel({ client, onClose }) {
   useLayoutEffect(()=>{const el=dialog.current;el.showModal();return()=>el.close();},[]);
   return <dialog className="client-dialog" ref={dialog} aria-labelledby="client-title" onCancel={e=>{e.preventDefault();close();}} onClick={e=>{if(e.target===e.currentTarget)close();}}>
     <div className="client-panel-content">
-      <div className="client-panel-top"><span>PORTFOLIO / OUR CLIENTS</span><button className="close" aria-label="Close client portfolio" onClick={close}>×</button></div>
+      <div className="client-panel-top"><span>PROONS ON</span><button className="close" aria-label="Close client portfolio" onClick={close}>×</button></div>
       <h2 id="client-title">{client.brand || client.name}</h2>
       {(details.length > 0 || client.finishingTouches?.length > 0) && <dl className="client-project-details">
         {details.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
