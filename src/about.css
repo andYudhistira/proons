@@ -20,9 +20,10 @@
 .about-signature{grid-column:2;display:flex;align-items:center;gap:9px;color:var(--brand-red)}
 .about-signature img{width:110px;height:40px;object-fit:cover;object-position:center 51.5%}
 .about-signature h1{font-family:'Barrio',sans-serif;font-size:28px;font-weight:400;line-height:1;outline:none}
-.about-scroll{justify-self:end;padding:10px 0;font-size:12px;display:flex;gap:30px;align-items:center}
+.about-scroll{grid-column:3;justify-self:end;display:grid;place-items:center;min-width:44px;min-height:44px;padding:10px 0;font-size:20px}
 .about-scroll span{font-size:20px}
 .about-scroll:hover{color:var(--brand-red)}
+.about-scroll:focus-visible{outline:2px solid var(--brand-red);outline-offset:3px}
 .about-statement{padding:120px 9%;display:grid;grid-template-columns:minmax(0,1fr) 180px;align-items:center;gap:10%;max-width:1400px;margin:0 auto}
 .about-statement h2{font-size:clamp(28px,3.5vw,50px);font-weight:300;line-height:1.25;letter-spacing:-1px;max-width:700px}
 .about-statement>img{width:100%;height:200px;object-fit:contain}
@@ -60,12 +61,11 @@
  .landing-content>footer .hint{font-size:8px;line-height:1.8}
  .about-hero{padding:0 4%}
  .about-placeholder:before{inset:8px}
- .about-hero-caption{grid-template-columns:1fr auto;gap:16px;padding:20px 0}
+ .about-hero-caption{grid-template-columns:1fr auto 1fr;gap:16px;padding:20px 0}
  .about-hero-caption>.about-eyebrow{font-size:8px;letter-spacing:1px}
- .about-signature{grid-column:1/-1;justify-self:center;gap:6px}
+ .about-signature{grid-column:2;justify-self:center;gap:6px}
  .about-signature img{width:85px;height:31px}
  .about-signature h1{font-size:22px}
- .about-scroll{grid-column:1/-1;justify-self:start;font-size:11px;gap:22px;padding:0}
  .about-statement{padding:75px 7%;grid-template-columns:1fr 75px;gap:15px}
  .about-statement h2{font-size:28px;letter-spacing:-.6px}
  .about-statement>img{height:105px}

@@ -17,7 +17,7 @@ export default function AboutPage({ onProducts, onContact }) {
       <AboutHeroVideo/>
       <div className="about-hero-caption">
         <div className="about-signature"><ResponsiveImage src={logo} sizes="110px" alt="PROONS"/><h1 id="about-heading" tabIndex={-1} ref={heading}>ON.</h1></div>
-        <button className="about-scroll" onClick={() => {story.current?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});story.current?.focus({preventScroll:true});}}>Our story <span aria-hidden="true">↓</span></button>
+        <button className="about-scroll" aria-label="Our story" onClick={() => {story.current?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});story.current?.focus({preventScroll:true});}}><span aria-hidden="true">↓</span></button>
       </div>
     </section>
     <section className="about-statement" aria-label="Our point of view">
