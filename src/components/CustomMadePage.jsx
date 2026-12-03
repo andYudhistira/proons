@@ -14,7 +14,7 @@ function Choices({ name, label, hint, note, options, value, onChange, onClear, m
     const color = collections.find(product => product.label === option);
     return <label className={`custom-choice${swatch ? ` custom-${imageVariant}-choice` : ''}`} key={option}>
       <input type={multiple ? 'checkbox' : 'radio'} name={name} value={option} checked={multiple ? value.includes(option) : value === option} onChange={() => onChange(multiple ? toggleCustomChoice(value, option) : option)}/>
-      {swatch && <ResponsiveImage src={swatch.image} sizes={imageVariant === 'fabric' ? '(max-width: 650px) 40vw, 250px' : '(max-width: 650px) 25vw, 150px'} alt=""/>}
+      {swatch && <ResponsiveImage src={swatch.image} sizes="64px" alt=""/>}
       {color && <span className="custom-color-chip" style={{ '--color-body': color.chip.body, '--color-trim': color.chip.trim }} aria-hidden="true"/>}<span>{option}</span>
     </label>;
   };
