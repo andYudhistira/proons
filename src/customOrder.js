@@ -2,19 +2,48 @@ import { contact } from './siteConfig.js';
 
 export const minimumCustomQuantity = 6; // Existing client FAQ.
 export const customSteps = ['Your apron', 'Colors & details', 'Quantity & timing', 'Your details', 'Review'];
-// Numbered color swatches follow the original image file order.
-export const customColorSwatches = Array.from({ length: 24 }, (_, index) => {
-  const number = String(index + 1).padStart(2, '0');
-  return { id: `swatch-${number}`, label: `#${index + 1}`, image: `/products/swatch-${number}.png` };
+// Keep the numbered choices stable when replacing the source photos.
+export const customColorSwatches = [
+  '01-Snow-White.png',
+  '02-Cream.png',
+  '03-Natural.png',
+  '04-Stone.png',
+  '05-Taupe.png',
+  '06-Medium-Brown.png',
+  '07-Dark-Brown.png',
+  '08-Black.png',
+  '09-Dark-Grey.png',
+  '10-Sage.png',
+  '11-Grey.png',
+  '12-Sky-Blue.png',
+  '13-Sea-Blue.png',
+  '14-Navy-Blue.png',
+  '15-Sea-Green.png',
+  '16-Pale-Blue.png',
+  '17-Bright-Olive.png',
+  '18-Lime-Green.png',
+  '19-Corn-Silk.png',
+  '20-Sweet-Orange.png',
+  '21-Bright-Pink.png',
+  '22-Chili-Red.png',
+  '23-Pure-Red.png',
+  '24-Crimson.png',
+].map(file => {
+  const number = file.slice(0, 2);
+  return { id: `swatch-${number}`, label: `#${Number(number)}`, image: `/products/${file}` };
 });
+export const customFabricPreferences = [
+  { label: 'Black stripe', image: '/products/fabric preferences/Black Stripe.png' },
+  { label: 'Red stripe', image: '/products/fabric preferences/Red Stripe.png' },
+];
 export const customOptions = {
-  style: ['Full apron', 'Waist apron', 'A different design', 'Help me choose'],
-  fabric: ['Fabric Combination', 'Polyester blend', 'Another fabric', 'Help me choose'],
-  colors: [...customColorSwatches.map(swatch => swatch.label), 'A custom palette', 'Help me choose'],
-  branding: ['Embroidery', 'Screen printing', 'Enamel detail', 'No branding', 'Help me choose'],
+  style: ['Full apron', 'Waist apron', 'A different design'],
+  colors: customColorSwatches.map(swatch => swatch.label),
+  additionalFabrics: customFabricPreferences.map(fabric => fabric.label),
+  branding: ['Embroidery', 'Screen printing', 'Enamel pin', 'No branding', 'Help me choose'],
 };
 export const createCustomDraft = () => ({
-  style: '', fabric: '', otherFabric: '', colors: [], palette: '', trim: '', branding: [],
+  style: '', colors: [], additionalFabrics: [], trim: '', branding: [],
   quantity: '', date: '', notes: '', name: '', company: '', phone: '', email: '', city: '',
 });
 
@@ -39,13 +68,11 @@ export function validateCustomStep(step, draft, today = deliveryDateToday()) {
   const errors = {};
   if (step === 0) {
     if (!customOptions.style.includes(draft.style)) errors.style = 'Please choose an apron style.';
-    if (!customOptions.fabric.includes(draft.fabric)) errors.fabric = 'Please choose a fabric preference.';
-    if (draft.fabric === 'Another fabric' && !draft.otherFabric.trim()) errors.otherFabric = 'Tell us which fabric you have in mind.';
   }
   if (step === 1) {
-    if (!draft.colors.length || draft.colors.some(color => !customOptions.colors.includes(color))) errors.colors = 'Please choose at least one color preference.';
-    if (draft.colors.includes('A custom palette') && !draft.palette.trim()) errors.palette = 'Describe your preferred colors.';
-    if (!draft.branding.length) errors.branding = 'Please choose a branding preference.';
+    if (draft.colors.length !== 1 || !customOptions.colors.includes(draft.colors[0])) errors.colors = 'Please choose one color preference.';
+    if (draft.additionalFabrics.length > 1 || draft.additionalFabrics.some(fabric => !customOptions.additionalFabrics.includes(fabric))) errors.additionalFabrics = 'Please choose no more than one additional fabric.';
+    if (!draft.branding.length || draft.branding.some(option => !customOptions.branding.includes(option))) errors.branding = 'Please choose a branding preference.';
   }
   if (step === 2) {
     if (draft.date && !validDeliveryDate(draft.date)) errors.date = 'Please enter a valid delivery date.';
@@ -65,11 +92,9 @@ export function validateCustomStep(step, draft, today = deliveryDateToday()) {
 }
 
 export function customOrderSummary(draft) {
-  const fabric = draft.fabric === 'Another fabric' ? `Another fabric: ${draft.otherFabric.trim()}` : draft.fabric;
-  const colors = draft.colors.map(color => color === 'A custom palette' ? `Custom palette: ${draft.palette.trim()}` : color).join(', ');
   return [
-    { title: 'Your apron', step: 0, rows: [['Style', draft.style], ['Fabric preference', fabric]] },
-    { title: 'Colors & details', step: 1, rows: [['Color preferences', colors], ['Strap / trim colors', draft.trim.trim() || 'Help me choose'], ['Branding', draft.branding.join(', ')]] },
+    { title: 'Your apron', step: 0, rows: [['Style', draft.style]] },
+    { title: 'Colors & details', step: 1, rows: [['Color preference', draft.colors.join(', ')], ['Additional fabric preferences', draft.additionalFabrics.join(', ') || 'None'], ['Strap / trim colors', draft.trim.trim() || 'Help me choose'], ['Branding', draft.branding.join(', ')]] },
     { title: 'Quantity & timing', step: 2, rows: [['Quantity', `${draft.quantity} pcs`], ['Preferred delivery date', draft.date || 'Flexible'], ['Project notes', draft.notes.trim() || 'None']] },
     { title: 'Your details', step: 3, rows: [['Name', draft.name.trim()], ['Business / team', draft.company.trim() || 'Not specified'], ['WhatsApp', draft.phone.trim()], ['Email', draft.email.trim() || 'Not provided'], ['Delivery city', draft.city.trim()]] },
   ];

@@ -1,10 +1,10 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { customColorSwatches, customOptions, customSteps, customOrderSummary, customOrderUrl, minimumCustomQuantity, deliveryDateToday, toggleCustomChoice, validateCustomStep } from '../customOrder';
+import { customColorSwatches, customFabricPreferences, customOptions, customSteps, customOrderSummary, customOrderUrl, minimumCustomQuantity, deliveryDateToday, toggleCustomChoice, validateCustomStep } from '../customOrder';
 import { collections } from '../materials';
 import ResponsiveImage from './ResponsiveImage';
 import { navigate } from '../routes';
 
-function Choices({ name, label, hint, note, options, value, onChange, multiple = false, error, swatches = [] }) {
+function Choices({ name, label, hint, note, options, value, onChange, onClear, multiple = false, error, swatches = [], imageVariant = 'swatch' }) {
   const swatchesByLabel = new Map(swatches.map(swatch => [swatch.label, swatch]));
   const imageOptions = options.filter(option => swatchesByLabel.has(option));
   const collectionOptions = options.filter(option => collections.some(product => product.label === option));
@@ -12,18 +12,19 @@ function Choices({ name, label, hint, note, options, value, onChange, multiple =
   const renderOption = option => {
     const swatch = swatchesByLabel.get(option);
     const color = collections.find(product => product.label === option);
-    return <label className={`custom-choice${swatch ? ' custom-swatch-choice' : ''}`} key={option}>
+    return <label className={`custom-choice${swatch ? ` custom-${imageVariant}-choice` : ''}`} key={option}>
       <input type={multiple ? 'checkbox' : 'radio'} name={name} value={option} checked={multiple ? value.includes(option) : value === option} onChange={() => onChange(multiple ? toggleCustomChoice(value, option) : option)}/>
-      {swatch && <ResponsiveImage src={swatch.image} sizes="(max-width: 650px) 25vw, 150px" alt=""/>}
+      {swatch && <ResponsiveImage src={swatch.image} sizes={imageVariant === 'fabric' ? '(max-width: 650px) 40vw, 250px' : '(max-width: 650px) 25vw, 150px'} alt=""/>}
       {color && <span className="custom-color-chip" style={{ '--color-body': color.chip.body, '--color-trim': color.chip.trim }} aria-hidden="true"/>}<span>{option}</span>
     </label>;
   };
   return <fieldset className="custom-question" tabIndex={-1} aria-invalid={error ? true : undefined} aria-describedby={`${name}-hint${note ? ` ${name}-note` : ''}${error ? ` ${name}-error` : ''}`}>
     <legend>{label}</legend><p className="custom-field-hint" id={`${name}-hint`}>{hint || (multiple ? 'Choose all that apply.' : 'Choose one.')}</p>
     {collectionOptions.length > 0 && <div className="custom-options">{collectionOptions.map(renderOption)}</div>}
-    {imageOptions.length > 0 && <div className="custom-options custom-swatch-grid">{imageOptions.map(renderOption)}</div>}
+    {imageOptions.length > 0 && <div className={`custom-options custom-${imageVariant}-grid`}>{imageOptions.map(renderOption)}</div>}
     {note && <p className="custom-field-hint" id={`${name}-note`}>{note}</p>}
     {textOptions.length > 0 && <div className="custom-options">{textOptions.map(renderOption)}</div>}
+    {onClear && value && <button className="custom-clear-choice" type="button" onClick={onClear}>Clear selection</button>}
     {error && <p className="custom-field-error" id={`${name}-error`}>{error}</p>}
   </fieldset>;
 }
@@ -89,18 +90,16 @@ export default function CustomMadePage({ draft, setDraft, step, setStep }) {
           {Object.keys(errors).length > 0 && <p className="custom-error-summary" role="alert">Please check the highlighted fields before continuing.</p>}
           {step === 0 && <>
             <Choices name="style" label="Apron style" options={customOptions.style} value={draft.style} onChange={value => change('style', value)} error={errors.style}/>
-            <Choices name="fabric" label="Fabric preference" options={customOptions.fabric} value={draft.fabric} onChange={value => change('fabric', value)} error={errors.fabric}/>
-            {draft.fabric === 'Another fabric' && field('otherFabric', 'Which fabric do you have in mind?', { maxLength: 160 })}
           </>}
           {step === 1 && <>
-            <Choices name="colors" label="Color preferences" note="Colors shown on screen may vary from the actual fabric." options={customOptions.colors} swatches={customColorSwatches} value={draft.colors} onChange={value => change('colors', value)} multiple error={errors.colors}/>
-            {draft.colors.includes('A custom palette') && field('palette', 'Describe your color palette', { hint: 'Color names, references, or Pantone codes are welcome.', maxLength: 200 })}
+            <Choices name="colors" label="Color preferences" note="Colors shown on screen may vary from the actual fabric." options={customOptions.colors} swatches={customColorSwatches} value={draft.colors[0] || ''} onChange={value => change('colors', [value])} error={errors.colors}/>
+            <Choices name="additionalFabrics" label="Additional fabric preferences" hint="Optional. Choose one." options={customOptions.additionalFabrics} swatches={customFabricPreferences} imageVariant="fabric" value={draft.additionalFabrics[0] || ''} onChange={value => change('additionalFabrics', [value])} onClear={() => change('additionalFabrics', [])} error={errors.additionalFabrics}/>
             {field('trim', 'Strap / trim colors', { optional: true, placeholder: 'Match the apron, contrasting colors, or help me choose' })}
             <Choices name="branding" label="Logo & finishing preferences" options={customOptions.branding} value={draft.branding} onChange={value => change('branding', value)} multiple error={errors.branding}/>
           </>}
           {step === 2 && <>
             {field('quantity', 'How many aprons?', { type: 'number', inputMode: 'numeric', min: minimumCustomQuantity, step: 1, hint: `Custom orders start at ${minimumCustomQuantity} pieces.` })}
-            {field('date', 'Preferred delivery date', { type: 'date', min: minimumDate || undefined, onFocus: () => setMinimumDate(deliveryDateToday()), optional: true, hint: 'Leave blank if you’re flexible. We’ll confirm the timeline with your quote.' })}
+            {field('date', 'Preferred delivery date', { type: 'date', min: minimumDate || undefined, onFocus: () => setMinimumDate(deliveryDateToday()), optional: true, hint: 'Production takes approximately 3 weeks after payment and design confirmation. Leave blank if you’re flexible. We’ll confirm the timeline with your quote.' })}
             {field('notes', 'Anything else we should know?', { optional: true, multiline: true, rows: 5, placeholder: 'Tell us about your team, project, sizing, or design references.' })}
           </>}
           {step === 3 && <>
