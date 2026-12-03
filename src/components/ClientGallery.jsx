@@ -82,6 +82,6 @@ export default function ClientGallery({ disabled, onOpen }) {
         </button>;
       })}</div>)}
     </div>
-    <div className="client-gallery-controls"><p>Scroll or drag to explore <span>·</span> Click a brand to view</p><button onClick={()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}>Back to updates ↑</button></div>
+    <div className="client-gallery-controls"><p><span className="client-explore-hint">Scroll or drag to explore</span><span className="client-hint-separator" aria-hidden="true">·</span><span className="client-view-hint">Click a brand to view</span></p><button onClick={()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}>Back to updates ↑</button></div>
   </div>;
 }

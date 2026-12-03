@@ -4,8 +4,11 @@ import '../heroVideo.css';
 
 export default function HeroVideo({ src, poster, label, className = '', withSound = false }) {
   const video = useRef(null);
+  const pointer = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
+  const [hovered, setHovered] = useState(false);
+  const [controlsOpen, setControlsOpen] = useState(false);
   useEffect(() => {
     const player = video.current;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -17,9 +20,17 @@ export default function HeroVideo({ src, poster, label, className = '', withSoun
     reduced.addEventListener('change', update);
     return () => { reduced.removeEventListener('change', update); player.pause(); };
   }, []);
-  return <div className={`hero-video ${className}`}>
+  return <div className={`hero-video ${className}`} data-controls-visible={hovered || controlsOpen ? true : undefined}
+    onPointerEnter={event => { if (event.pointerType === 'mouse') setHovered(true); }}
+    onPointerLeave={() => setHovered(false)}>
     <video ref={video} muted={muted} loop playsInline preload="metadata"
       poster={imageSource(poster, 1600)}
+      onPointerDown={event => { pointer.current = event.pointerType; }}
+      onPointerCancel={() => { pointer.current = null; }}
+      onClick={() => {
+        if (pointer.current === 'touch' || pointer.current === 'pen') setControlsOpen(open => !open);
+        pointer.current = null;
+      }}
       aria-label={label} onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}>
       <source src={src} type="video/mp4"/>
     </video>
