@@ -197,6 +197,7 @@ html.about-scroll-mode{scroll-snap-type:y proximity;scroll-padding-top:var(--abo
 @media(max-width:650px){
  .about-page>.about-hero{height:auto;min-height:0}
  .about-hero-video{flex:none;width:100%;height:auto;aspect-ratio:16/9}
+ .about-page>.about-statement{height:auto;min-height:0;padding-block:40px}
 }
 .about-page>.about-find-us{height:auto;min-height:0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:7%;padding:clamp(48px,7svh,88px) 6%;border-top:1px solid var(--brand-line)}
 .about-find-us>h2{font-family:var(--font-heading);font-weight:var(--weight-heading);font-size:clamp(30px,3vw,44px);line-height:1.15;color:var(--brand-red)}

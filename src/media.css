@@ -122,13 +122,13 @@
  .client-viewport{grid-template-columns:1fr;height:calc(var(--about-screen-height) - 110px)}
  .client-column:not(:first-child){display:none}
  .client-caption{font-size:28px}
- .client-gallery-controls{height:auto;min-height:50px;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 15px;padding:8px 6%}
+ .client-gallery-controls{height:50px;display:grid;grid-template-columns:max-content max-content 1fr;align-items:center;column-gap:8px;padding:8px 6%}
  .client-gallery-controls p{display:contents}
- .client-gallery-controls p,.client-gallery-controls p span,.client-gallery-controls button{font-size:8px;line-height:1.6;color:var(--brand-muted)}
- .client-gallery-controls .client-explore-hint{grid-column:1/-1;grid-row:1}
+ .client-gallery-controls p,.client-gallery-controls p span,.client-gallery-controls button{font-size:clamp(7px,2.05vw,8px);line-height:1.6;color:var(--brand-muted)}
+ .client-gallery-controls .client-explore-hint{grid-column:1;grid-row:1}
  .client-gallery-controls .client-hint-separator{display:none}
- .client-gallery-controls .client-view-hint{grid-column:1;grid-row:2}
- .client-gallery-controls button{grid-column:2;grid-row:2;padding:0}
+ .client-gallery-controls .client-view-hint{grid-column:2;grid-row:1}
+ .client-gallery-controls button{grid-column:3;grid-row:1;justify-self:end;padding:0}
  .media-footer{padding:20px 6%}
  .client-dialog{width:100%;max-width:none;height:100svh;max-height:100svh}
  .client-panel-content{padding:20px 6% 35px}
