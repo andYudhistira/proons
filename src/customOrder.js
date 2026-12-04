@@ -1,6 +1,7 @@
 import { contact } from './siteConfig.js';
 
 export const minimumCustomQuantity = 6; // Existing client FAQ.
+export const maximumCustomColors = 2;
 export const customSteps = ['Your apron', 'Colors & details', 'Quantity & timing', 'Your details', 'Review'];
 // Keep the numbered choices stable when replacing the source photos.
 export const customColorSwatches = [
@@ -70,7 +71,7 @@ export function validateCustomStep(step, draft, today = deliveryDateToday()) {
     if (!customOptions.style.includes(draft.style)) errors.style = 'Please choose an apron style.';
   }
   if (step === 1) {
-    if (draft.colors.length !== 1 || !customOptions.colors.includes(draft.colors[0])) errors.colors = 'Please choose one color preference.';
+    if (!draft.colors.length || draft.colors.length > maximumCustomColors || draft.colors.some(color => !customOptions.colors.includes(color))) errors.colors = `Please choose 1 or ${maximumCustomColors} color preferences.`;
     if (draft.additionalFabrics.length > 1 || draft.additionalFabrics.some(fabric => !customOptions.additionalFabrics.includes(fabric))) errors.additionalFabrics = 'Please choose no more than one additional fabric.';
     if (!draft.branding.length || draft.branding.some(option => !customOptions.branding.includes(option))) errors.branding = 'Please choose a branding preference.';
   }
@@ -94,7 +95,7 @@ export function validateCustomStep(step, draft, today = deliveryDateToday()) {
 export function customOrderSummary(draft) {
   return [
     { title: 'Your apron', step: 0, rows: [['Style', draft.style]] },
-    { title: 'Colors & details', step: 1, rows: [['Color preference', draft.colors.join(', ')], ['Additional fabric preferences', draft.additionalFabrics.join(', ') || 'None'], ['Strap / trim colors', draft.trim.trim() || 'Help me choose'], ['Branding', draft.branding.join(', ')]] },
+    { title: 'Colors & details', step: 1, rows: [['Color preferences', draft.colors.join(', ')], ['Additional fabric preferences', draft.additionalFabrics.join(', ') || 'None'], ['Strap / trim colors', draft.trim.trim() || 'Help me choose'], ['Branding', draft.branding.join(', ')]] },
     { title: 'Quantity & timing', step: 2, rows: [['Quantity', `${draft.quantity} pcs`], ['Preferred delivery date', draft.date || 'Flexible'], ['Project notes', draft.notes.trim() || 'None']] },
     { title: 'Your details', step: 3, rows: [['Name', draft.name.trim()], ['Business / team', draft.company.trim() || 'Not specified'], ['WhatsApp', draft.phone.trim()], ['Email', draft.email.trim() || 'Not provided'], ['Delivery city', draft.city.trim()]] },
   ];

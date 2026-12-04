@@ -1,10 +1,10 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { customColorSwatches, customFabricPreferences, customOptions, customSteps, customOrderSummary, customOrderUrl, minimumCustomQuantity, deliveryDateToday, toggleCustomChoice, validateCustomStep } from '../customOrder';
+import { customColorSwatches, customFabricPreferences, customOptions, customSteps, customOrderSummary, customOrderUrl, minimumCustomQuantity, maximumCustomColors, deliveryDateToday, toggleCustomChoice, validateCustomStep } from '../customOrder';
 import { collections } from '../materials';
 import ResponsiveImage from './ResponsiveImage';
 import { navigate } from '../routes';
 
-function Choices({ name, label, hint, note, options, value, onChange, onClear, multiple = false, error, swatches = [], imageVariant = 'swatch' }) {
+function Choices({ name, label, hint, note, options, value, onChange, onClear, multiple = false, maxChoices = Infinity, error, swatches = [], imageVariant = 'swatch' }) {
   const swatchesByLabel = new Map(swatches.map(swatch => [swatch.label, swatch]));
   const imageOptions = options.filter(option => swatchesByLabel.has(option));
   const collectionOptions = options.filter(option => collections.some(product => product.label === option));
@@ -13,7 +13,7 @@ function Choices({ name, label, hint, note, options, value, onChange, onClear, m
     const swatch = swatchesByLabel.get(option);
     const color = collections.find(product => product.label === option);
     return <label className={`custom-choice${swatch ? ` custom-${imageVariant}-choice` : ''}`} key={option}>
-      <input type={multiple ? 'checkbox' : 'radio'} name={name} value={option} checked={multiple ? value.includes(option) : value === option} onChange={() => onChange(multiple ? toggleCustomChoice(value, option) : option)}/>
+      <input type={multiple ? 'checkbox' : 'radio'} name={name} value={option} checked={multiple ? value.includes(option) : value === option} disabled={multiple && value.length >= maxChoices && !value.includes(option)} onChange={() => onChange(multiple ? toggleCustomChoice(value, option) : option)}/>
       {swatch && <ResponsiveImage src={swatch.image} sizes="64px" alt=""/>}
       {color && <span className="custom-color-chip" style={{ '--color-body': color.chip.body, '--color-trim': color.chip.trim }} aria-hidden="true"/>}<span>{option}</span>
     </label>;
@@ -92,7 +92,7 @@ export default function CustomMadePage({ draft, setDraft, step, setStep }) {
             <Choices name="style" label="Apron style" options={customOptions.style} value={draft.style} onChange={value => change('style', value)} error={errors.style}/>
           </>}
           {step === 1 && <>
-            <Choices name="colors" label="Color preferences" note="Colors shown on screen may vary from the actual fabric." options={customOptions.colors} swatches={customColorSwatches} value={draft.colors[0] || ''} onChange={value => change('colors', [value])} error={errors.colors}/>
+            <Choices name="colors" label="Color preferences" hint={`Choose up to ${maximumCustomColors} colors.`} note="Colors shown on screen may vary from the actual fabric." options={customOptions.colors} swatches={customColorSwatches} value={draft.colors} onChange={value => change('colors', value)} multiple maxChoices={maximumCustomColors} error={errors.colors}/>
             <Choices name="additionalFabrics" label="Additional fabric preferences" hint="Optional. Choose one." options={customOptions.additionalFabrics} swatches={customFabricPreferences} imageVariant="fabric" value={draft.additionalFabrics[0] || ''} onChange={value => change('additionalFabrics', [value])} onClear={() => change('additionalFabrics', [])} error={errors.additionalFabrics}/>
             {field('trim', 'Strap / trim colors', { optional: true, placeholder: 'Match the apron, contrasting colors, or help me choose' })}
             <Choices name="branding" label="Logo & finishing preferences" options={customOptions.branding} value={draft.branding} onChange={value => change('branding', value)} multiple error={errors.branding}/>

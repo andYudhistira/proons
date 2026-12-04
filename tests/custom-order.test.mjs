@@ -32,33 +32,35 @@ test('Unavailable browser storage never breaks ordering',()=>{
  const denied={getItem(){throw Error('Denied');},setItem(){throw Error('Quota');},removeItem(){throw Error('Denied');}};
  assert.equal(restoreCustomDraft(denied),null);assert.equal(saveCustomDraft(denied,valid(),0),false);
 });
-test('Apron style needs no fabric answer; color requires exactly one numbered swatch',()=>{
+test('Apron style needs no fabric answer; color requires one or two numbered swatches',()=>{
  assert.deepEqual(validateCustomStep(0,valid()),{});
  assert.ok(validateCustomStep(0,{...valid(),style:'Help me choose'}).style);
- for(const colors of [[],['#1','#2'],['A custom palette'],['Help me choose']])assert.ok(validateCustomStep(1,{...valid(),colors}).colors);
+ for(const colors of [[],['#1','#2','#3'],['#1','Unknown'],['A custom palette'],['Help me choose']])assert.ok(validateCustomStep(1,{...valid(),colors}).colors);
+ assert.deepEqual(validateCustomStep(1,{...valid(),colors:['#1','#2']}),{});
  assert.deepEqual(validateCustomStep(1,{...valid(),additionalFabrics:['Red stripe'],branding:['Enamel pin']}),{});
  assert.ok(validateCustomStep(1,{...valid(),additionalFabrics:['Black stripe','Red stripe']}).additionalFabrics);
  assert.deepEqual(validateCustomStep(1,valid()),{});
  assert.ok(validateCustomStep(1,{...valid(),additionalFabrics:['Unknown']}).additionalFabrics);
  assert.ok(validateCustomStep(1,{...valid(),branding:['Enamel detail']}).branding);
 });
-test('Existing drafts keep one numbered color, migrate enamel pins and drop removed fabric/palette fields',()=>{
+test('Existing drafts keep up to two numbered colors, migrate enamel pins and drop removed fabric/palette fields',()=>{
  const store=storage();
  const legacy={...valid(),fabric:'Fabric Combination',otherFabric:'Cotton',palette:'Navy',colors:['A custom palette','#14','#3'],branding:['Enamel detail']};
  delete legacy.additionalFabrics;saveCustomDraft(store,legacy,4);
  const saved=restoreCustomDraft(store);
- assert.equal(saved.step,4);assert.deepEqual(saved.draft.colors,['#14']);assert.deepEqual(saved.draft.additionalFabrics,[]);assert.deepEqual(saved.draft.branding,['Enamel pin']);
+ assert.equal(saved.step,4);assert.deepEqual(saved.draft.colors,['#14','#3']);assert.deepEqual(saved.draft.additionalFabrics,[]);assert.deepEqual(saved.draft.branding,['Enamel pin']);
  for(const key of ['fabric','otherFabric','palette'])assert.equal(key in saved.draft,false);
  saveCustomDraft(store,{...legacy,colors:['A custom palette']},4);assert.equal(restoreCustomDraft(store).step,1);
  saveCustomDraft(store,{...valid(),additionalFabrics:['Black stripe','Red stripe']},4);
  assert.deepEqual(restoreCustomDraft(store).draft.additionalFabrics,['Black stripe']);assert.equal(restoreCustomDraft(store).step,4);
+ saveCustomDraft(store,{...valid(),colors:['#1','#2','#3']},4);assert.deepEqual(restoreCustomDraft(store).draft.colors,['#1','#2']);
 });
 test('Review and WhatsApp include selected stripe fabrics and enamel pin without removed questions',()=>{
- const draft={...valid(),additionalFabrics:['Red stripe'],branding:['Enamel pin']};
+ const draft={...valid(),colors:['#14','#3'],additionalFabrics:['Red stripe'],branding:['Enamel pin']};
  const summary=customOrderSummary(draft);
  assert.deepEqual(summary[0].rows,[['Style','Full apron']]);
  assert.ok(summary[1].rows.some(([label,value])=>label==='Additional fabric preferences'&&value==='Red stripe'));
  const message=new URL(customOrderUrl(draft)).searchParams.get('text');
- assert.ok(message.includes('Color preference: #14'));assert.ok(message.includes('Additional fabric preferences: Red stripe'));assert.ok(message.includes('Branding: Enamel pin'));
+ assert.ok(message.includes('Color preferences: #14, #3'));assert.ok(message.includes('Additional fabric preferences: Red stripe'));assert.ok(message.includes('Branding: Enamel pin'));
  assert.ok(!message.includes('Fabric preference:'));assert.ok(!message.includes('Custom palette:'));
 });

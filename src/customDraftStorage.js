@@ -1,4 +1,4 @@
-import { createCustomDraft, customOptions, validateCustomStep } from './customOrder.js';
+import { createCustomDraft, customOptions, maximumCustomColors, validateCustomStep } from './customOrder.js';
 
 export const customDraftKey = 'proons.custom-draft.v1';
 export const draftLifetime = 24 * 60 * 60 * 1000;
@@ -14,7 +14,8 @@ export function restoreCustomDraft(storage, now = Date.now()) {
       if (Array.isArray(draft[key])) {
         const values = Array.isArray(saved.draft[key]) ? saved.draft[key].map(value => key === 'branding' && value === 'Enamel detail' ? 'Enamel pin' : value) : [];
         draft[key] = [...new Set(values.filter(value => typeof value === 'string' && customOptions[key].includes(value)))];
-        if (key === 'colors' || key === 'additionalFabrics') draft[key] = draft[key].slice(0, 1);
+        if (key === 'colors') draft[key] = draft[key].slice(0, maximumCustomColors);
+        if (key === 'additionalFabrics') draft[key] = draft[key].slice(0, 1);
       } else if (typeof saved.draft[key] === 'string') draft[key] = saved.draft[key].slice(0, 800);
     }
     let step = Number.isInteger(saved.step) ? Math.max(0, Math.min(4, saved.step)) : 0;

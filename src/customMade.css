@@ -16,7 +16,8 @@
 .custom-field-hint{font-size:11px;line-height:1.7;color:var(--brand-muted);margin:9px 0 12px}
 .custom-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
 .custom-choice{display:flex;align-items:center;gap:12px;padding:16px 15px;border:1px solid var(--brand-line);cursor:pointer;min-height:56px;font-size:12px;line-height:1.5;transition:background-color 200ms ease,border-color 200ms ease;color:var(--brand-black)}
-.custom-choice:hover{border-color:var(--brand-red)}.custom-choice:has(input:checked){border-color:var(--brand-red);background:var(--brand-cream)}.custom-choice:has(input:focus-visible){outline:2px solid var(--brand-red);outline-offset:3px}
+.custom-choice:hover:not(:has(input:disabled)){border-color:var(--brand-red)}.custom-choice:has(input:checked){border-color:var(--brand-red);background:var(--brand-cream)}.custom-choice:has(input:focus-visible){outline:2px solid var(--brand-red);outline-offset:3px}
+.custom-choice:has(input:disabled){opacity:.45;cursor:default}
 .custom-choice input{accent-color:var(--brand-red);width:14px;height:14px;flex-shrink:0;margin:0;outline:none;cursor:inherit}.custom-choice>span:last-child{min-width:0}
 .custom-color-chip{width:20px;height:24px;background:linear-gradient(to bottom,var(--color-body) 78%,var(--color-trim) 78%);flex-shrink:0}
 .custom-options.custom-swatch-grid,.custom-options.custom-fabric-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
